@@ -24,7 +24,7 @@
 | [`drizzle/`](drizzle/) | D1 schema migrations and migration journal |
 | [`.openai/hosting.json`](.openai/hosting.json) | Existing Sites hosting configuration |
 
-Production source commit `aaab2c2dac704d86a53bc871b4b5837b72483e39` is included in the Git history, along with earlier experiments and rollbacks. The review commits update this README.
+This repository contains a source snapshot from production commit aaab2c2dac704d86a53bc871b4b5837b72483e39. The original Git history is available in a separate Git bundle.
 
 ## Build
 
