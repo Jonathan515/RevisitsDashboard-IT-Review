@@ -1,0 +1,111 @@
+#supervisor-quest {
+ --quest-panel:#102e2c;
+ --quest-panel-text:#f4fbf8;
+ --quest-panel-muted:#b7d0c8;
+ --quest-gold:#f5d88a;
+ --quest-track:#31504b;
+ --quest-live:#086e59;
+ --quest-live-bg:#e6f4ed;
+ box-sizing:border-box;overflow:clip;container-type:inline-size;
+ margin:14px 0 22px;padding:0;scroll-margin-top:100px;
+ border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);
+ box-shadow:0 8px 24px rgb(20 47 40 / .08);
+}
+:root[data-theme="dark"] #supervisor-quest {
+ --quest-live:#a5e4c3;--quest-live-bg:#1e3d34;
+}
+#supervisor-quest[hidden],#supervisor-quest [hidden],#quest-jump[hidden],#cosmo-launch .bot-trophy[hidden] { display:none!important; }
+.quest-command {
+ padding:clamp(16px,3vw,26px);
+ background:
+  radial-gradient(ellipse at 91% 12%,rgb(101 179 155 / .19),transparent 52%),
+  repeating-linear-gradient(135deg,transparent 0 19px,rgb(174 227 210 / .045) 20px 21px),
+  var(--quest-panel);
+ color:var(--quest-panel-text);
+}
+.quest-heading,.quest-progress-row>div,.quest-task-top,.quest-task-actions,.quest-footer,.quest-meta {
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.quest-heading { gap:14px 24px; }
+#supervisor-quest .quest-heading h2 {
+ margin:0;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.12;
+ font-weight:780;letter-spacing:-.045em;text-transform:none;color:var(--quest-panel-text);
+}
+.quest-heading p { margin:6px 0 0;color:var(--quest-panel-muted);font-size:.875rem; }
+.quest-level {
+ display:grid;grid-template-columns:35px minmax(0,1fr);align-items:center;gap:10px;
+ flex:0 1 230px;padding:9px 11px;border:1px solid #56746a;border-radius:11px;background:#153c35;
+}
+.quest-level-emblem { display:grid;place-items:center;width:35px;height:38px;background:var(--quest-gold);clip-path:polygon(50% 0,94% 22%,94% 76%,50% 100%,6% 76%,6% 22%); }
+.quest-level-emblem span { width:14px;height:14px;transform:rotate(45deg);border:2px solid #574222;border-radius:2px; }
+.quest-level-info { display:grid;gap:3px;min-width:0; }
+.quest-level-info>div { display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap; }
+#quest-level-rank { color:var(--quest-gold);font-size:1rem; }
+#quest-xp,.quest-level-next { color:var(--quest-panel-muted);font-size:.8125rem; }
+.quest-progress-row { margin-top:17px;display:grid;gap:6px;font-size:.875rem; }
+.quest-progress-row label { color:var(--quest-panel-text); }
+#quest-earned { color:var(--quest-gold);font-variant-numeric:tabular-nums; }
+#supervisor-quest progress { width:100%;border:0;border-radius:6px;background:var(--quest-track);color:var(--quest-gold);accent-color:var(--quest-gold);overflow:hidden; }
+#supervisor-quest progress::-webkit-progress-bar { background:var(--quest-track); }
+#supervisor-quest progress::-webkit-progress-value { background:var(--quest-gold); }
+#supervisor-quest progress::-moz-progress-bar { background:var(--quest-gold); }
+#quest-level-progress { height:5px; }
+#quest-progress { height:10px;mask-image:repeating-linear-gradient(to right,#000 0 calc(var(--quest-step,33.333%) - 4px),transparent 0 var(--quest-step,33.333%)); }
+.quest-tasks { display:grid;grid-template-columns:minmax(0,1fr);gap:10px;list-style:none;margin:0;padding:clamp(12px,2.2vw,20px); }
+.quest-task {
+ display:grid;grid-template-rows:auto 1fr auto;min-width:0;gap:8px;padding:12px;
+ border:1px solid var(--line);border-radius:11px;background:var(--bg);
+}
+.quest-task[data-state="reviewed"],.quest-task[data-state="complete"] { border-color:var(--quest-live); }
+.quest-task[data-state="complete"] { background:var(--quest-live-bg); }
+.quest-task-area { color:var(--mute);font-size:.8125rem;font-weight:650; }
+.quest-task-xp { color:var(--quest-live);font-size:.875rem;font-weight:750;white-space:nowrap; }
+.quest-task label { display:flex;align-items:flex-start;gap:9px;min-height:44px;padding-block:4px; }
+.quest-task label > span,.quest-task label strong,.quest-task-help { display:block;overflow-wrap:anywhere; }
+.quest-task label strong { line-height:1.3;color:var(--ink); }
+.quest-task-help,.quest-task-status,#quest-days { color:var(--mute);font-size:.8125rem; }
+.quest-task input { flex:none;width:22px;height:22px;margin:0;accent-color:var(--quest-live); }
+.quest-task input:not(:disabled) { cursor:pointer; }
+.quest-task[data-state="reviewed"] .quest-task-status,.quest-task[data-state="complete"] .quest-task-status { color:var(--quest-live);font-weight:700; }
+.quest-task-actions { justify-content:space-between;align-items:center;gap:4px 8px; }
+#supervisor-quest .btn { min-height:40px;padding:6px 9px;font-size:.8125rem;white-space:normal; }
+#supervisor-quest button:disabled { opacity:.56;cursor:default; }
+.quest-footer { justify-content:space-between;padding:0 clamp(12px,2.2vw,20px) 12px; }
+.quest-meta { justify-content:start;gap:6px 14px; }
+.quest-bonus { font-size:.875rem;color:var(--mute); }
+.quest-bonus strong { color:var(--ink); }
+.quest-footer p,#quest-status { margin:0;font-size:.875rem; }
+#quest-status:not(:empty) { padding:0 clamp(12px,2.2vw,20px) 12px; }
+#quest-jump { min-height:40px;font-size:.875rem;color:var(--acc); }
+@container (min-width:670px) { .quest-tasks { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media print { #supervisor-quest,#quest-jump { display:none!important; } }
+#cosmo-launch.quest-trophy-raised .bot-trophy {
+ display:block;position:absolute;top:-36px;left:25px;z-index:2;width:44px;
+ color:#ffe585;font-size:37px;line-height:1;pointer-events:none;
+ filter:drop-shadow(0 2px 3px rgb(26 41 39 / 30%));
+}
+#cosmo-launch.quest-trophy-raised .bot-trophy::before,
+#cosmo-launch.quest-trophy-raised .bot-trophy::after {
+ content:"";position:absolute;top:23px;width:8px;height:32px;border-radius:6px;
+ background:#8cdbca;border:1px solid #ecfff8;
+}
+#cosmo-launch.quest-trophy-raised .bot-trophy::before { left:-2px;transform:rotate(22deg); }
+#cosmo-launch.quest-trophy-raised .bot-trophy::after { right:-2px;transform:rotate(-22deg); }
+#cosmo-launch.quest-trophy-raised :is(.cosmo-bot,.bot-window) { animation:none; }
+#cosmo-launch.quest-trophy-raised .bot-trophy { animation:quest-trophy-celebrate 10s ease-in-out both; }
+#cosmo-launch.quest-trophy-raised .cosmo-bot { animation:quest-trophy-sway 10s ease-in-out both; }
+@keyframes quest-trophy-celebrate {
+ 0% { opacity:0;transform:translateY(38px) scale(.78); }
+ 8%,92% { opacity:1;transform:translateX(0); }
+ 18%,42%,66% { opacity:1;transform:translateX(-7px) rotate(-9deg); }
+ 30%,54%,78% { opacity:1;transform:translateX(7px) rotate(9deg); }
+ 100% { opacity:0;transform:translateY(25px) scale(.83); }
+}
+@keyframes quest-trophy-sway {
+ 0%,8%,92%,100% { transform:none; }
+ 18%,42%,66% { transform:translateX(-3px) rotate(-4deg); }
+ 30%,54%,78% { transform:translateX(3px) rotate(4deg); }
+}
+@media (prefers-reduced-motion:reduce), print {
+ #cosmo-launch.quest-trophy-raised :is(.bot-trophy,.cosmo-bot) { animation:none; }
+}

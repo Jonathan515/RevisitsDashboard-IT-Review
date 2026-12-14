@@ -1,0 +1,102 @@
+/* RanjUI f42550e (MIT). See LICENSE in this directory. */
+/* ==========================================================================
+   Card — default, interactive, glass, gradient-border, image, pricing,
+   profile, stat
+   ========================================================================== */
+.card {
+  --card-pad: 1.5rem;
+  --card-radius: var(--radius-xl);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--card-fg);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-xs);
+  text-align: left;
+}
+.card-header { display: flex; flex-direction: column; gap: .35rem; padding: var(--card-pad) var(--card-pad) 0; }
+.card-header-row { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.card-header-row > :first-child { min-width: 0; }
+.card-title { font-family: var(--font-display); font-size: 1.0625rem; font-weight: 650; line-height: 1.3; letter-spacing: -.015em; color: var(--card-fg); }
+.card-description { font-size: var(--text-sm); color: var(--muted-fg); line-height: 1.5; }
+.card-content, .card-body { padding: var(--card-pad); flex: 1 1 auto; }
+.card-header + .card-content, .card-header + .card-body { padding-top: 1.1rem; }
+.card-footer { display: flex; align-items: center; gap: .5rem; padding: 0 var(--card-pad) var(--card-pad); }
+.card-footer-bordered, .card-footer.bordered { padding-top: 1rem; border-top: 1px solid var(--border); background: var(--bg-subtle); border-radius: 0 0 var(--card-radius) var(--card-radius); margin-top: auto; }
+.card-content + .card-footer-bordered { margin-top: 0; }
+.card-action { margin-left: auto; flex-shrink: 0; }
+.card-sm { --card-pad: 1rem; --card-radius: var(--radius-lg); }
+.card-lg { --card-pad: 2rem; }
+.card-flat { box-shadow: none; }
+.card-elevated { border-color: color-mix(in oklab, var(--border) 60%, transparent); box-shadow: var(--shadow-md); }
+.card-muted { background: var(--bg-subtle); }
+
+/* Stat */
+.card-stat { --card-pad: 1.25rem; gap: .35rem; padding: var(--card-pad); }
+.card-stat .stat-label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: var(--text-sm); color: var(--muted-fg); font-weight: 500; }
+.card-stat .stat-label svg { width: 1rem; height: 1rem; }
+.card-stat .stat-value { font-family: var(--font-display); font-size: 1.875rem; font-weight: 700; letter-spacing: -.035em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.card-stat .stat-meta { display: flex; align-items: center; gap: .4rem; font-size: var(--text-xs); color: var(--muted-fg); }
+.stat-trend { display: inline-flex; align-items: center; gap: .15rem; font-weight: 600; font-size: var(--text-xs); padding: .1rem .4rem; border-radius: var(--radius-full); }
+.stat-trend svg { width: .8rem; height: .8rem; }
+.stat-trend.up { color: var(--success-soft-fg); background: var(--success-soft); }
+.stat-trend.down { color: var(--destructive-soft-fg); background: var(--destructive-soft); }
+.stat-spark { margin-top: .5rem; height: 2.25rem; width: 100%; color: var(--primary); overflow: visible; }
+
+/* ==========================================================================
+   Button + Button group
+   ========================================================================== */
+.btn {
+  --btn-h: var(--control-h);
+  --btn-px: 1rem;
+  --btn-fs: var(--text-sm);
+  --btn-radius: var(--radius);
+  --btn-bg: var(--primary);
+  --btn-fg: var(--primary-fg);
+  --btn-bg-hover: var(--primary-hover);
+  --btn-border: transparent;
+  --btn-shadow: 0 1px 2px rgb(0 0 0 / .1), inset 0 1px 0 rgb(255 255 255 / .12);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  height: var(--btn-h);
+  padding: 0 var(--btn-px);
+  font-family: inherit;
+  font-size: var(--btn-fs);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--btn-radius);
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  isolation: isolate;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease),
+    box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease), opacity var(--dur) var(--ease), filter var(--dur) var(--ease);
+}
+.btn:hover { background: var(--btn-bg-hover); text-decoration: none; color: var(--btn-fg); }
+.btn:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(.5px) scale(.98); }
+.btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"], .btn.disabled { opacity: .5; pointer-events: none; box-shadow: none; }
+.btn > svg, .btn .icon { width: 1.1em; height: 1.1em; flex-shrink: 0; pointer-events: none; }
+.btn .btn-trail { margin-left: auto; }
+.btn .kbd, .btn kbd { margin-left: .25rem; margin-right: -.4rem; }
+
+.btn-outline {
+  --btn-bg: var(--bg); --btn-fg: var(--fg); --btn-bg-hover: var(--muted);
+  --btn-border: var(--border); --btn-shadow: var(--shadow-xs);
+}
+.btn-outline:hover { border-color: var(--border-strong); }

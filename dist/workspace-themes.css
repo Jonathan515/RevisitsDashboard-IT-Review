@@ -1,0 +1,27 @@
+:root[data-department="resale"]:not([data-theme="dark"]) {
+ --bg:#fcf5ea;--card:#fffdf8;--ink:#382719;--mute:#654d37;--line:#e8d8c4;--acc:#8b4a17;--acc2:#b76b25;--shadow:0 5px 20px #61360d13;
+}
+:root[data-department="revisits"]:not([data-theme="dark"]) {
+ --bg:#f7f3fc;--card:#fff;--ink:#302141;--mute:#625170;--line:#e4daed;--acc:#654088;--acc2:#9061af;--shadow:0 5px 20px #37205113;
+}
+:root[data-department="resale"][data-theme="dark"] {
+ --bg:#201811;--card:#302219;--ink:#fff2de;--mute:#e6cbab;--line:#63482e;--acc:#ffc486;--acc2:#dea05d;
+}
+:root[data-department="revisits"][data-theme="dark"] {
+ --bg:#1c1528;--card:#2b203a;--ink:#f9efff;--mute:#e1cce9;--line:#574762;--acc:#dfbafb;--acc2:#b989d1;
+}
+:root:is([data-department="resale"],[data-department="revisits"]) :is(.side-nav,.terminal-header) { border-color:var(--line); }
+:root:is([data-department="resale"],[data-department="revisits"]) .side-nav { background:var(--card);color:var(--ink); }
+:root:is([data-department="resale"],[data-department="revisits"]) :is(.nav-logo,.nav-group-label,.nav-link) { color:var(--mute); }
+:root:is([data-department="resale"],[data-department="revisits"]) .nav-link:is(:hover,.active,[aria-current="location"]),
+:root:is([data-department="resale"],[data-department="revisits"]) .k.selected {
+ background:color-mix(in srgb,var(--acc) 12%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc);
+}
+:root:is([data-department="resale"],[data-department="revisits"]) .nav-link span,
+:root:is([data-department="resale"],[data-department="revisits"]) .nav-link:is(.active,[aria-current="location"]) span {
+ background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--acc);
+}
+:root[data-department="resale"] #supervisor-quest { --quest-panel:#583415;--quest-panel-muted:#f2d8b9;--quest-live:var(--acc);--quest-live-bg:color-mix(in srgb,var(--acc) 12%,var(--card)); }
+:root[data-department="revisits"] #supervisor-quest { --quest-panel:#422a5a;--quest-panel-muted:#e8d4f4;--quest-live:var(--acc);--quest-live-bg:color-mix(in srgb,var(--acc) 12%,var(--card)); }
+:root:is([data-department="resale"],[data-department="revisits"]) .quest-level { background:rgb(255 255 255 / .08);border-color:rgb(255 255 255 / .26); }
+:root:is([data-department="resale"],[data-department="revisits"]) .breadcrumb { color:var(--ink); }

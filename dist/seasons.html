@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations Seasons · Renewal by Andersen</title>
+<link rel="stylesheet" href="/seasons.css">
+<script type="module" src="/seasons.js"></script>
+<script type="module" src="/bonus-missions.js"></script>
+</head>
+<body data-look="quest">
+<header class="shell season-nav">
+ <a href="/">Operations Board</a>
+</header>
+<main class="shell">
+ <div class="season-heading">
+  <div><h1>Operations Seasons</h1><p>Choose a department to see your Daily Supervisor Tasks.</p></div>
+  <div class="season-switch" role="group" aria-label="Preview style">
+   <button type="button" data-look-button="scorecard" aria-pressed="false">XP Dashboard</button>
+   <button type="button" data-look-button="quest" aria-pressed="true">Quest Board</button>
+  </div>
+ </div>
+ <div class="season-controls">
+  <label>Department <span class="season-select"><select id="season-department"><option value="cancel">Cancel Save</option><option value="resale">Resale</option><option value="revisits">Revisits</option></select></span></label>
+ </div>
+ <p id="season-status" role="status"></p>
+ <div id="season-content" hidden>
+  <section class="season-panel season-badges" aria-labelledby="season-badges-title">
+   <div class="mission-heading"><h2 id="season-badges-title">Level badges</h2><span id="season-badge-count"></span></div>
+   <ul id="season-badge-list" tabindex="0" aria-label="Earned and upcoming level badges"></ul>
+  </section>
+  <section class="season-hero" aria-labelledby="season-mode">
+   <div class="ren-profile">
+    <h2 id="season-mode">Quest Board</h2>
+    <strong id="ren-rank">Ren</strong>
+    <p id="ren-unlock"></p>
+    <p id="season-date"></p>
+   </div>
+   <div class="ren-stage" aria-hidden="true">
+    <div class="ren-platform"></div>
+    <div class="ren-character">
+     <span class="ren-cape"></span>
+     <span class="ren-arm ren-arm-left"></span><span class="ren-arm ren-arm-right"></span>
+     <span class="ren-leg ren-leg-left"></span><span class="ren-leg ren-leg-right"></span>
+     <span class="ren-body"><i></i></span>
+     <span class="ren-head"><i></i><i></i></span>
+    </div>
+    <span class="ren-gear ren-shield"></span>
+    <span class="ren-gear ren-blade"></span>
+    <span class="ren-gear ren-crown"></span>
+   </div>
+  </section>
+  <div class="season-layout">
+   <section class="season-panel season-progress" aria-labelledby="season-level">
+    <h2 id="season-level"></h2>
+    <strong id="season-xp"></strong>
+    <progress id="season-meter" max="300" value="0" aria-label="XP toward next level"></progress>
+    <p id="season-next"></p>
+    <p id="season-days"></p>
+   </section>
+   <section class="season-panel" aria-labelledby="season-tasks-title">
+    <div class="mission-heading"><h2 id="season-tasks-title">Today’s missions</h2><span id="season-mission-count"></span></div>
+    <ol id="season-tasks"></ol>
+    <p id="season-bonus"></p>
+    <a id="season-dashboard" href="/cancel-save">Open department dashboard</a>
+   </section>
+  </div>
+
+ </div>
+ <section class="season-panel bonus-missions" aria-labelledby="bonus-heading">
+  <h2 id="bonus-heading">Bonus mission</h2>
+  <p>Complete one mission per department each reporting month. Approved answers earn <strong>100 XP</strong>.</p>
+  <label for="bonus-department">Which department do you want to investigate?</label>
+  <select id="bonus-department" required>
+   <option value="">Select a department</option>
+   <option value="cancel">Cancel Save</option>
+   <option value="resale">Resale</option>
+   <option value="revisits">Revisits</option>
+  </select>
+  <button type="button" id="bonus-generate" disabled>Generate mission</button>
+  <p id="bonus-status" role="status"></p>
+  <div id="bonus-task" hidden><h3 id="bonus-title"></h3><p id="bonus-evidence"></p><p id="bonus-prompt"></p></div>
+  <form id="bonus-upload" hidden>
+   <label for="bonus-file">Upload your answer</label>
+   <p id="bonus-file-hint">PDF, TXT, or DOCX, up to 256 KB.</p>
+   <input id="bonus-file" type="file" accept=".pdf,.txt,.docx" aria-describedby="bonus-file-hint" required>
+   <button type="submit">Submit for review</button>
+  </form>
+  <details id="bonus-review" hidden><summary>Review submissions</summary><div id="bonus-review-items"></div></details>
+ </section>
+</main>
+</body>
+</html>

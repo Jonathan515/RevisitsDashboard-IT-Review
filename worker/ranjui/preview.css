@@ -1,0 +1,69 @@
+html[data-ui-preview="ranjui"] {
+  --primary: var(--acc);
+  --primary-fg: var(--card);
+  --primary-hover: color-mix(in srgb, var(--acc) 82%, var(--ink));
+  --fg: var(--ink);
+  --card-fg: var(--ink);
+  --border: var(--line);
+  --border-strong: color-mix(in srgb, var(--line) 60%, var(--ink));
+  --bg-subtle: color-mix(in srgb, var(--card) 80%, var(--bg));
+  --muted-fg: var(--mute);
+  --font-display: inherit;
+  --text-sm: .875rem;
+  --radius: .625rem;
+  --radius-lg: .875rem;
+  --radius-xl: 1rem;
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / .07);
+  --shadow-md: 0 6px 22px rgb(0 0 0 / .09);
+  --ring: var(--acc);
+  --control-h: 2.25rem;
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --ease: ease-out;
+}
+
+.ranj-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin: 0 0 1rem;
+  padding: .75rem 1rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.ranj-preview-bar strong { font-size: .875rem; }
+.ranj-preview-bar .btn:hover { background: var(--bg-subtle); }
+
+[data-ui-preview="ranjui"] #k .card.k {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: 1.125rem;
+}
+
+[data-ui-preview="ranjui"] #k .card.k.selected {
+  border-color: var(--acc);
+  box-shadow: inset 0 0 0 1px var(--acc);
+}
+
+[data-ui-preview="ranjui"] #k .card.k b { letter-spacing: -.04em; }
+[data-ui-preview="ranjui"] .trend-card { box-shadow: var(--shadow-md); }
+[data-ui-preview="ranjui"] .trend-card h2 { text-transform: none; font-size: 1.0625rem; }
+[data-ui-preview="ranjui"] .trend-readout { background: var(--bg-subtle); }
+[data-ui-preview="ranjui"] .trend-actions .btn {
+  --btn-bg: var(--card);
+  --btn-fg: var(--ink);
+  --btn-bg-hover: var(--bg-subtle);
+  --btn-border: var(--border);
+  --btn-shadow: var(--shadow-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ui-preview="ranjui"] .btn { transition: none; }
+}

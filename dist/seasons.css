@@ -1,0 +1,162 @@
+:root {
+  color-scheme:dark;
+  font:16px/1.5 system-ui,sans-serif;
+  --canvas:#0b151a;
+  --surface:#142329;
+  --line:#34474e;
+  --text:#f5faf8;
+  --muted:#b8c9c8;
+  --accent:#a2edcd;
+}
+* { box-sizing:border-box; }
+body { margin:0;background:var(--canvas);color:var(--text); }
+[hidden] { display:none!important; }
+.shell { width:min(1050px,calc(100% - 36px));margin-inline:auto; }
+.season-nav { display:flex;align-items:center;min-height:62px;border-bottom:1px solid var(--line); }
+.season-nav a,#season-dashboard { color:var(--accent);font-weight:650;text-underline-offset:4px; }
+main { padding-block:clamp(22px,5vw,47px) 54px; }
+.season-heading,.season-controls { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px; }
+.season-heading h1 { margin:0;font-size:clamp(1.85rem,6vw,3rem);letter-spacing:-.05em;line-height:1.1; }
+.season-heading p,#season-status { margin:8px 0 0;color:var(--muted); }
+.season-controls { justify-content:flex-start;margin-top:19px; }
+.season-controls label { display:flex;align-items:center;gap:8px; }
+button,select {
+  font:inherit;min-height:44px;padding:7px 11px;border:1px solid var(--line);
+  border-radius:9px;background:#192b32;color:var(--text);
+}
+button { cursor:pointer;font-weight:650; }
+button:hover { border-color:var(--accent); }
+.season-switch { display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:#142329; }
+.season-switch button { border-color:transparent;background:transparent; }
+.season-switch button[aria-pressed=true] { background:#d4f4e5;color:#14372c; }
+#season-status:empty { display:none; }
+#season-content { margin-top:20px; }
+.season-hero {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.86fr);align-items:center;
+  gap:18px;padding:clamp(17px,4vw,39px);border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(125deg,#15272f,#1b3236);overflow:hidden;
+}
+.ren-profile h2 { margin:0;color:var(--muted);font-size:.9rem;font-weight:650; }
+#ren-rank { display:block;margin:6px 0;font-size:clamp(1.7rem,5vw,3.1rem);letter-spacing:-.055em;line-height:1.08; }
+#ren-unlock { margin:12px 0 0;color:var(--accent);font-weight:650; }
+#season-date { margin:9px 0 0;color:var(--muted);font-size:.9rem; }
+.ren-stage {
+  --suit:#71c8b8;--edge:#36958d;--plate:#bfeee0;
+  position:relative;isolation:isolate;justify-self:center;width:min(100%,270px);height:224px;
+  background:radial-gradient(ellipse at center,#75d8bc35 0,transparent 67%);
+}
+.ren-platform { position:absolute;inset:auto 12% 8px;height:24px;border:1px solid #83c4b365;border-radius:50%;background:#14262e;box-shadow:0 4px 0 #0b161b; }
+.ren-character { position:absolute;inset:13px 20% 20px;filter:drop-shadow(0 8px 10px #0815149c); }
+.ren-character span { position:absolute; }
+.ren-head {
+  z-index:3;left:20%;top:3%;width:60%;height:40%;display:flex;align-items:center;justify-content:center;gap:16%;
+  border:4px solid var(--edge);border-radius:38% 38% 31% 31%;background:#142831;
+  box-shadow:inset 0 -8px #0d1d26,0 5px 0 #102129;
+}
+.ren-head i { width:12%;height:30%;border-radius:30px;background:#ddffe9;box-shadow:0 0 9px #a2edcd66;transform:rotate(-8deg); }
+.ren-head i+i { transform:rotate(8deg); }
+.ren-body { z-index:2;left:26%;top:41%;width:48%;height:34%;border-radius:28% 28% 36% 36%;background:linear-gradient(125deg,var(--plate),var(--edge));border:3px solid var(--edge); }
+.ren-body i { position:absolute;top:29%;left:34%;width:32%;aspect-ratio:1;border-radius:24%;background:#e8fff1;transform:rotate(45deg);box-shadow:0 0 10px #b6f7d9a0; }
+.ren-arm,.ren-leg { background:linear-gradient(135deg,var(--suit),var(--edge));border:3px solid var(--edge); }
+.ren-arm { top:44%;width:22%;height:34%;border-radius:36% 36% 42% 42%; }
+.ren-arm-left { left:12%;transform:rotate(24deg); }
+.ren-arm-right { right:12%;transform:rotate(-22deg); }
+.ren-leg { top:69%;width:22%;height:28%;border-radius:24% 24% 32% 32%; }
+.ren-leg-left { left:27%;transform:rotate(8deg); }
+.ren-leg-right { right:27%;transform:rotate(-8deg); }
+.ren-cape { display:none;position:absolute;inset:37% 6% 3% 12%;background:#614b8b;border-radius:35% 35% 22% 22%;transform:skewX(-9deg); }
+.ren-gear { display:none;position:absolute;z-index:5; }
+:is([data-gear=shield],[data-gear=blade],[data-gear=crown]) .ren-shield {
+  display:block;left:17%;top:51%;width:22%;aspect-ratio:.83;background:linear-gradient(135deg,#f0d786,#a27536);
+  border:3px solid #f3df9c;border-radius:24% 24% 43% 43%;transform:rotate(13deg);
+}
+:is([data-gear=blade],[data-gear=crown]) .ren-blade {
+  display:block;right:14%;top:20%;width:7%;height:53%;border-radius:55% 55% 20% 20%;
+  background:linear-gradient(#ddfaff 74%,#526286 74%);box-shadow:0 0 13px #89d8f3;transform:rotate(23deg);
+}
+:is([data-gear=blade],[data-gear=crown]) .ren-cape { display:block; }
+[data-gear=crown] .ren-crown {
+  display:block;left:43%;top:5%;width:17%;height:17%;background:#ffdb88;
+  clip-path:polygon(0 10%,28% 44%,50% 0,72% 44%,100% 10%,90% 88%,10% 88%);
+}
+[data-gear=crown] .ren-stage { --suit:#a999df;--edge:#7467a1;--plate:#dbcdf6; }
+.season-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin-top:14px; }
+.season-panel { border:1px solid var(--line);border-radius:17px;background:var(--surface);padding:clamp(16px,3vw,24px); }
+.season-panel h2 { margin:0;font-size:1.2rem; }
+.season-progress strong { display:block;margin:8px 0;color:var(--accent);font-size:clamp(1.5rem,4vw,2.35rem);font-variant-numeric:tabular-nums; }
+.season-progress progress { display:block;width:100%;height:13px;accent-color:#78dcb3; }
+.season-progress p { margin:7px 0 0;color:var(--muted); }
+.mission-heading { display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px; }
+#season-mission-count { color:var(--muted);font-size:.875rem; }
+#season-tasks { list-style:none;margin:8px 0;padding:0; }
+#season-tasks li { display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:51px;border-bottom:1px solid var(--line); }
+.mission-node { display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#243940;color:var(--accent);font-weight:650; }
+[data-state=complete] .mission-node { background:#b6eed4;color:#17392d; }
+.season-state { color:var(--accent);font-size:.875rem; }
+[data-state=waiting] .season-state { color:var(--muted); }
+#season-bonus { margin:8px 0;color:var(--muted);font-size:.875rem; }
+[data-look=scorecard] { --accent:#bfdbff; }
+[data-look=scorecard] .season-hero { background:linear-gradient(125deg,#172635,#20314b); }
+[data-look=scorecard] .season-switch button[aria-pressed=true] { background:#bcd6fa;color:#142e51; }
+.season-cleared .ren-character { animation:win .55s ease-out; }
+@keyframes win { 50% { transform:translateY(-9px);filter:brightness(1.22); } }
+:focus-visible { outline:2px solid var(--accent);outline-offset:3px; }
+@media(max-width:650px) {
+  .season-layout { grid-template-columns:1fr; }
+  .season-hero { grid-template-columns:minmax(0,1fr);gap:8px; }
+}
+@media(max-width:480px) {
+  #season-tasks li { grid-template-columns:30px minmax(0,1fr);padding-block:6px; }
+  #season-tasks .season-state { grid-column:2;justify-self:start; }
+}
+@media(prefers-reduced-motion:reduce) { .season-cleared .ren-character { animation:none; } }
+
+body {
+  background:radial-gradient(ellipse at top right,#203435 0%,transparent 54%),var(--canvas);
+}
+.season-hero { position:relative;isolation:isolate;border-color:#49636a; }
+.season-hero::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 70% 18%,#9be8de99 1px,transparent 2px) 0 0 / 47px 39px;
+  mask-image:linear-gradient(90deg,transparent 25%,#000 100%);
+  opacity:.35;
+}
+.ren-character { animation:ren-breathe 3.8s ease-in-out infinite;transform-origin:center bottom; }
+@keyframes ren-breathe { 50% { transform:translateY(-3px) scaleY(1.025); } }
+.season-cleared .ren-character { animation:win .55s ease-out,ren-breathe 3.8s .55s ease-in-out infinite; }
+.season-badges { margin-bottom:14px;padding-block:12px; }
+#season-badge-count { color:var(--accent);font-size:.875rem;font-weight:650; }
+#season-badge-list { display:flex;gap:8px;overflow-x:auto;margin:8px 0 0;padding:0 0 5px;list-style:none; }
+#season-badge-list li {
+  display:grid;justify-items:center;gap:3px;padding:6px 8px;min-width:114px;flex:none;background:#102027;
+  border:1px solid var(--line);border-radius:10px;text-align:center;
+}
+#season-badge-list li[data-badge=current] { border-color:#90b9a4;background:#203e39; }
+#season-badge-list li > span:last-child { color:var(--muted);font-size:.85rem; }
+.season-emblem {
+  display:grid;place-items:center;width:40px;height:40px;color:#10191e;
+  background:linear-gradient(150deg,hsl(var(--badge-hue) 87% 86%),hsl(var(--badge-hue) 57% 54%));
+  clip-path:polygon(50% 0,93% 20%,93% 68%,50% 100%,7% 68%,7% 20%);
+  font:750 1.2rem/1 system-ui,sans-serif;
+}
+.season-emblem[data-shape=shield] { clip-path:polygon(7% 8%,93% 8%,93% 64%,50% 100%,7% 64%); }
+.season-emblem[data-shape=diamond] { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+.season-emblem[data-shape=kite] { clip-path:polygon(50% 0,94% 30%,70% 82%,50% 100%,30% 82%,6% 30%); }
+.season-emblem[data-shape=compass] { clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%); }
+.season-emblem[data-shape=peak] { clip-path:polygon(50% 0,95% 39%,95% 84%,50% 100%,5% 84%,5% 39%); }
+#season-badge-list li[data-badge=locked] { border-style:dashed; }
+[data-badge=locked] .season-emblem { background:#304049;color:#e2ebec; }
+@media(prefers-reduced-motion:reduce) { .ren-character,.season-cleared .ren-character { animation:none; } }
+
+.bonus-missions { margin-top:14px; }
+.bonus-missions p { margin:8px 0;color:var(--muted); }
+#bonus-status:empty { display:none; }
+#bonus-task,#bonus-upload,#bonus-review { margin-top:14px;padding-top:12px;border-top:1px solid var(--line); }
+#bonus-task h3,#bonus-review h3 { margin:0 0 6px; }
+#bonus-upload label,#bonus-review label { display:block; }
+#bonus-upload input { max-width:100%;margin:8px 8px 8px 0; }
+#bonus-review summary { cursor:pointer;font-weight:650; }
+#bonus-review form { margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:10px; }
+#bonus-review textarea { display:block;width:min(100%,32rem);min-height:70px;margin:5px 0 10px;font:inherit; }
+#bonus-review a { color:var(--accent);display:inline-block;margin-bottom:8px; }
+#bonus-review form button { margin:2px 8px 2px 0; }

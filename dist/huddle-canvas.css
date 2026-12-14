@@ -1,0 +1,63 @@
+#huddle-dialog.is-huddle-canvas { width: min(960px, calc(100% - 24px)); }
+#huddle-dialog [hidden] { display: none !important; }
+
+.hc-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 10px 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.hc-toolbar strong { color: var(--ink); display: block; margin-bottom: 3px; }
+.hc-meta, .hc-empty { margin: 0; color: var(--mute); font-size: .875rem; }
+.hc-board, .hc-evidence, .hc-decisions, .hc-list { display: grid; gap: 12px; min-width: 0; }
+.hc-board { gap: 24px; }
+.hc-section-title { margin: 0; font-size: 1.125rem; letter-spacing: -.02em; color: var(--ink); }
+.hc-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.hc-metric, .hc-form, .hc-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--ink);
+}
+.hc-metric { background: var(--bg); }
+.hc-metric-now { background: color-mix(in srgb, var(--acc) 8%, var(--card)); border-inline-start: 3px solid var(--acc); }
+.hc-metric-selected { grid-column: 1 / -1; }
+.hc-metric-empty { border-style: dashed; }
+.hc-metric h4, .hc-card h4, .hc-form h4 { margin: 0; font-size: 1rem; color: var(--ink); overflow-wrap: anywhere; }
+.hc-value { display: block; margin-top: 6px; font-size: clamp(1.75rem, 5vw, 3rem); letter-spacing: -.055em; line-height: 1.12; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hc-metric-now .hc-value { color: var(--acc); }
+.hc-metric p { margin: 6px 0; overflow-wrap: anywhere; }
+.hc-period { font-size: .875rem; color: var(--ink); }
+.hc-metric details { margin-top: 8px; color: var(--mute); font-size: .875rem; }
+.hc-metric summary { cursor: pointer; color: var(--ink); min-height: 44px; align-content: center; }
+.hc-card { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(130px, .35fr); gap: 12px; }
+.hc-card h4 { white-space: pre-wrap; }
+.hc-card .hc-meta { margin-top: 5px; overflow-wrap: anywhere; }
+.hc-form { display: grid; gap: 12px; background: var(--bg); }
+.hc-form label, .hc-card label { display: grid; gap: 4px; color: var(--ink); font-size: .875rem; font-weight: 600; }
+.hc-form textarea, .hc-form input, .hc-card select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.hc-form textarea { resize: vertical; min-height: 72px; }
+.hc-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+.hc-toolbar .btn, .hc-metric .btn, .hc-form .btn { min-height: 44px; font-size: .875rem; white-space: normal; }
+.hc-form .btn[type="submit"] { justify-self: start; background: var(--acc); border-color: var(--acc); color: var(--card); }
+#huddle-canvas :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+@media (max-width: 510px) {
+  .hc-comparison, .hc-card, .hc-fields { grid-template-columns: minmax(0,1fr); }
+}

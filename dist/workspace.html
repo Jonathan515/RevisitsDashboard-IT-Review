@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#edf2ee">
+ <title>Operations Board · Renewal by Andersen</title>
+ <!-- chooser-ren-style -->
+ <link rel="stylesheet" href="/workspace-chooser.css">
+ <script src="/chooser-ren.js" defer></script>
+ <script type="module" src="/operations-board.js"></script>
+</head>
+<body class="operations-board">
+ <header class="chooser-shell chooser-header">
+  <nav class="chooser-utilities" aria-label="Department reporting">
+   <a href="/seasons" class="chooser-huddle">Operations Seasons</a>
+   <a href="/manager" class="chooser-manager">Manager View</a>
+   <a href="/department-huddle" class="chooser-huddle">All-department huddle</a>
+  </nav>
+  <img class="chooser-logo" src="/company-logo.png" alt="Renewal by Andersen" width="1182" height="455">
+ </header>
+ <main class="chooser-shell chooser-main">
+  <section class="operations-hero" aria-labelledby="operations-title">
+   <h1 id="operations-title">Operations Board</h1>
+  <div class="chooser-welcome">
+   <span class="welcome-ren" id="welcome-ren" aria-hidden="true">
+    <span class="bot-base"></span>
+    <span class="welcome-ren-hand"></span>
+    <span class="cosmo-bot"><span class="bot-face"><i></i><i></i></span></span>
+   </span>
+   <p id="welcome-ren-message"><strong>Hi!</strong> Welcome to the dashboard.</p>
+  </div>
+  </section>
+  <section class="operations-departments" aria-labelledby="operations-departments-title">
+  <h2 id="operations-departments-title">Department dashboards</h2>
+  <p id="operations-status" role="status">Loading monthly reporting…</p>
+  <nav class="chooser-grid" aria-label="Departments">
+   <a href="/cancel-save" data-operations-department="cancel" class="chooser-card chooser-cancel">
+    <span class="chooser-monogram" aria-hidden="true">CS</span>
+    <span class="chooser-card-name">Cancel Save</span>
+    <span class="operations-metric">
+     <span class="operations-label">Appointments issued</span>
+     <strong data-issued>—</strong>
+     <span class="operations-change" data-change>—</span>
+    </span>
+    <span class="operations-prior" data-prior hidden></span>
+    <span class="operations-latest" data-latest></span>
+    <span class="chooser-card-action">Open dashboard</span>
+   </a>
+   <a href="/resale" data-operations-department="resale" class="chooser-card chooser-resale">
+    <span class="chooser-monogram" aria-hidden="true">RS</span>
+    <span class="chooser-card-name">Resale</span>
+    <span class="operations-metric">
+     <span class="operations-label">Appointments issued</span>
+     <strong data-issued>—</strong>
+     <span class="operations-change" data-change>—</span>
+    </span>
+    <span class="operations-prior" data-prior hidden></span>
+    <span class="operations-latest" data-latest></span>
+    <span class="chooser-card-action">Open dashboard</span>
+   </a>
+   <a href="/revisits" data-operations-department="revisits" class="chooser-card chooser-revisits">
+    <span class="chooser-monogram" aria-hidden="true">RV</span>
+    <span class="chooser-card-name">Revisits</span>
+    <span class="operations-metric">
+     <span class="operations-label">Appointments issued</span>
+     <strong data-issued>—</strong>
+     <span class="operations-change" data-change>—</span>
+    </span>
+    <span class="operations-prior" data-prior hidden></span>
+    <span class="operations-latest" data-latest></span>
+    <span class="chooser-card-action">Open dashboard</span>
+   </a>
+  </nav>
+  </section>
+ </main>
+</body>
+</html>

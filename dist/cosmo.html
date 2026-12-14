@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ren | Cancel Save</title>
+<style>
+:root{color-scheme:light;font:16px system-ui,sans-serif;background:#f4f7fa;color:#132238}
+body{margin:0} main,header{max-width:1120px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center}
+a{color:#00665e} h1{font-size:clamp(2.6rem,8vw,5rem);margin:0;letter-spacing:-.07em}
+h2{margin:0 0 12px;font-size:1.25rem} p{line-height:1.5;color:#526477}
+.hero,.panel{padding:clamp(18px,4vw,32px);border:1px solid #dbe4ec;border-radius:16px;background:white;margin-bottom:16px}
+.hero{background:#e4f6f1}.hero p{margin:8px 0 0}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+select,button{font:inherit;padding:9px 12px;border:1px solid #a6b8c6;border-radius:8px;background:white;color:inherit}
+button{cursor:pointer} button:disabled{cursor:default;opacity:.6}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin-bottom:16px}
+.cards div{background:white;border:1px solid #dbe4ec;border-radius:12px;padding:16px}
+.cards dt{font-size:.9rem;color:#526477}.cards dd{margin:6px 0 0;font-size:1.5rem;font-weight:700}
+.table{overflow:auto} table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px;text-align:right;border-bottom:1px solid #dbe4ec;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.brief{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+#copy-status{margin-left:10px;color:#526477}
+/* cosmo-chat-style-start */
+#cosmo-chat textarea{display:block;box-sizing:border-box;width:100%;margin:8px 0 12px;padding:10px;font:inherit;border:1px solid #a6b8c6;border-radius:8px}
+
+body:has(#cosmo-launch) main{padding-bottom:115px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#cosmo-launch{position:fixed;z-index:70;right:clamp(16px,4vw,36px);bottom:env(safe-area-inset-bottom,0px);width:94px;height:84px;display:grid;place-items:center;padding:0;border:0;border-radius:24px 24px 0 0;background:transparent;cursor:pointer}
+#cosmo-launch:focus-visible{outline:3px solid #008879;outline-offset:2px}
+.cosmo-bot{position:relative;z-index:1;display:grid;place-items:center;width:72px;height:52px;border:2px solid #fff;border-radius:23px;background:linear-gradient(150deg,#f0fff9,#79d7c4);box-shadow:0 5px 14px #103a4855,inset 0 -5px #207f7a33;animation:cosmo-peek 4s ease-in-out infinite}
+.cosmo-bot::before{content:"";position:absolute;top:-12px;left:calc(50% - 2px);width:4px;height:13px;border-radius:4px;background:#83d7bd}
+.cosmo-bot::after{content:"";position:absolute;top:-15px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:#e2ff9d;box-shadow:0 0 9px #e2ff9d99}
+.bot-base{position:absolute;bottom:-12px;width:56px;height:37px;border-radius:17px;background:#78cdbf;border:2px solid #e0fff6;box-shadow:0 4px 12px #103a4855}
+.bot-face{display:flex;align-items:center;justify-content:center;gap:11px;width:53px;height:34px;border-radius:14px;background:#102e3c}
+.bot-face i{width:8px;height:12px;border-radius:8px;background:#a9ffdd;box-shadow:0 0 8px #a9ffdd70;translate:var(--gaze-x,0px) var(--gaze-y,0px);animation:cosmo-blink 5s infinite}
+#cosmo-launch:is(:hover,:focus-visible) .cosmo-bot{animation-play-state:paused;filter:brightness(1.08)}
+@keyframes cosmo-peek{50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes cosmo-blink{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.12)}}
+#cosmo-launch .bot-window{position:absolute;right:82px;bottom:24px;width:44px;height:43px;border:2px solid #78b9b2;border-radius:9px;background:linear-gradient(130deg,#efffff 24%,#c5ebea 25%,#e6f8fa 53%,#b6dbdf 54%);box-shadow:0 4px 10px #103a4826;opacity:0;pointer-events:none;animation:cosmo-window 22s linear infinite}
+.bot-window::before,.bot-window::after{content:"";position:absolute;background:#78b9b288}
+.bot-window::before{inset:0 auto 0 50%;width:1px}
+.bot-window::after{inset:50% 0 auto;height:1px}
+.bot-cloth{position:absolute;z-index:1;right:-4px;top:19px;width:15px;height:11px;border-radius:4px;background:#fff1a6;box-shadow:0 1px 3px #103a4855;animation:cosmo-wipe 22s linear infinite}
+.bot-cloth::after{content:"";position:absolute;right:-14px;top:4px;width:16px;height:5px;border-radius:5px;background:#65bfb2}
+.bot-shine{position:absolute;z-index:2;top:1px;left:6px;color:#087165;font:700 18px/1 system-ui;opacity:0;animation:cosmo-shine 22s linear infinite}
+@keyframes cosmo-window{0%,64%,88%,100%{opacity:0;transform:translateY(4px)}67%,85%{opacity:1;transform:translateY(0)}}
+@keyframes cosmo-wipe{0%,67%,85%,100%{transform:translate(0,0)}70%,78%{transform:translate(-25px,-12px) rotate(-18deg)}74%,82%{transform:translate(-7px,7px) rotate(12deg)}}
+@keyframes cosmo-shine{0%,80%,88%,100%{opacity:0;transform:scale(.5)}84%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.cosmo-bot,.bot-face i{animation:none}.bot-window{display:none}}
+#cosmo-launch:is(:hover,:focus-visible) .bot-window{visibility:hidden}
+@media print{#cosmo-launch,#cosmo-chat{display:none}}
+#cosmo-chat{position:fixed;inset:auto clamp(8px,3vw,28px) clamp(8px,3vw,24px) auto;margin:0;padding:0;width:min(480px,calc(100% - 16px));max-width:none;max-height:calc(100dvh - 16px);border:1px solid #c3d9d7;border-radius:26px;background:white;color:#132238;box-shadow:0 15px 55px #102e3c40;overflow:hidden}
+#cosmo-chat[open]{display:flex;flex-direction:column}
+#cosmo-chat::backdrop{background:#102e3c35;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chat-header{box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;margin:0;background:#fff;border-bottom:1px solid #edf2f1}
+#cosmo-chat .chat-header h2{margin:0;font-size:1rem;font-weight:750;letter-spacing:-.02em;text-transform:none;color:#133c38}
+#chat-close{width:40px;height:40px;padding:0;font-size:1.4rem;border:0;border-radius:50%;background:#f1f6f5;color:#214e48;cursor:pointer}
+#chat-messages{min-height:72px;max-height:42dvh;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.chat-message{margin:0;padding:10px 12px;align-self:flex-start;background:#eef5f8;border-radius:12px;color:#132238;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-welcome{margin:0;padding:18px 6px;color:#123a37;font-size:clamp(1.35rem,5vw,1.8rem);font-weight:700;letter-spacing:-.04em;line-height:1.2}
+.chat-welcome:has(~ .chat-message){display:none}
+.chat-message.user{align-self:flex-end;background:#dcf4eb}
+.chat-date{display:block;font-size:.78rem;color:#526477;margin-top:8px}
+.chat-copy{display:block;margin-top:8px;font-size:.85rem}
+#ask-form{padding:8px 16px 16px;overflow:auto}
+ .chat-composer{display:flex;align-items:flex-end;gap:8px;padding:7px;border:1px solid #c3d9d7;border-radius:18px;background:#f7fbfa}
+.chat-composer:focus-within{border-color:#008879;box-shadow:0 0 0 2px #00887922}
+#cosmo-chat textarea{flex:1;min-width:0;resize:none;margin:0;padding:9px;border:0;background:transparent;color:inherit;outline:none}
+#ask-status{margin:0;font-size:.8rem;color:#526477}
+#ask-status:not(:empty){margin:8px 4px 0}
+#ask-submit{display:grid;place-items:center;width:42px;height:42px;flex:none;padding:0;border:0;border-radius:13px;background:#073f3e;color:white;cursor:pointer}
+#ask-submit:disabled{opacity:.55;cursor:wait}
+.chat-diagram{margin:12px 0 4px;white-space:normal}
+.chat-diagram figcaption{margin:0 0 8px;font-weight:750}
+.chat-diagram svg{display:block;width:min(300px,100%);height:auto}
+.chat-preview-link{min-width:0;margin-left:auto;margin-right:8px;color:#00665e;font-size:.82rem;text-align:right;overflow-wrap:anywhere}
+#cosmo-chat{width:min(510px,calc(100% - 16px));font:15px/1.5 system-ui,sans-serif}
+#cosmo-chat[open]{animation:chat-arrive .2s ease-out}
+@keyframes chat-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#cosmo-chat[open]{animation:none}}
+.chat-greeting{display:flex;align-items:center;gap:8px;flex:none}
+.chat-avatar{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid #bcded3;border-radius:13px;background:#d8f4eb}
+.chat-hi{position:relative;max-inline-size:clamp(76px,27vw,145px);box-sizing:border-box;overflow-wrap:anywhere;padding:3px 7px;border:1px solid #c6dfd6;border-radius:8px;background:#fff;color:#164942;font:700 .8125rem/1.2 system-ui,sans-serif}
+.chat-hi::after{content:"";position:absolute;top:50%;right:-4px;width:6px;height:6px;border:solid #c6dfd6;border-width:1px 1px 0 0;background:#fff;transform:translateY(-50%) rotate(45deg)}
+#cosmo-chat[open] .chat-greeting .chat-avatar{animation:chat-ren-look 10s ease-in-out infinite}
+#cosmo-chat[open] .chat-greeting i{animation:chat-ren-eyes 10s ease-in-out infinite}
+#cosmo-chat[open] .chat-hi:not([hidden]){animation:chat-ren-hi .2s ease-out both}
+#cosmo-chat .chat-hi[hidden]{display:none}
+@keyframes chat-ren-look{
+ 0%,54%,100%{transform:rotate(7deg)}
+ 4%,50%{transform:rotate(-8deg)}
+}
+@keyframes chat-ren-eyes{
+ 0%,54%,100%{transform:translateX(3px)}
+ 4%,50%{transform:translateX(-3px)}
+}
+@keyframes chat-ren-hi{from{opacity:0;transform:translateX(4px) scale(.8)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#cosmo-chat[open] .chat-greeting :is(.chat-avatar,i,.chat-hi){animation:none}}
+.chat-avatar>span{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;width:24px;height:17px;border-radius:7px;background:#163b42}
+.chat-avatar>span::before{content:"";position:absolute;top:-4px;width:3px;height:5px;border-radius:2px;background:#168374}
+.chat-avatar i{width:4px;height:5px;border-radius:3px;background:#a9ffdd}
+#cosmo-chat .chat-header{padding:12px 16px;background:#fbfefd;flex-wrap:nowrap;gap:8px}
+#cosmo-chat #chat-close{flex:none}
+#chat-messages{padding:16px;min-height:105px;max-height:52dvh}
+.chat-welcome{padding:20px 4px 12px}
+#cosmo-chat .chat-welcome p{margin:0 0 16px;color:#143d39;font-size:clamp(1.55rem,6vw,2rem);font-weight:750;letter-spacing:-.04em;line-height:1.15}
+#cosmo-chat .chat-dashboard-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px;border-bottom:1px solid #dcebe7;background:#f8fcfa}
+#cosmo-chat .chat-dashboard-actions[hidden]{display:none}
+#cosmo-chat .chat-dashboard-actions button{min-height:44px;padding:8px 12px;border:1px solid #bdd8ce;border-radius:8px;background:#fff;color:#164942;font:600 .875rem/1.25 system-ui,sans-serif;cursor:pointer}
+#cosmo-chat .chat-dashboard-actions button:hover{background:#e9f5ee;border-color:#75a994}
+#cosmo-chat .chat-dashboard-actions button:focus-visible{outline:2px solid #00665e;outline-offset:2px}
+.chat-starters{display:flex;flex-wrap:wrap;gap:7px}
+#cosmo-chat .chat-starters button{padding:7px 11px;border:1px solid #cbe0da;border-radius:999px;background:#f2faf7;color:#164942;font:600 .83rem/1.4 system-ui,sans-serif;cursor:pointer}
+#cosmo-chat .chat-starters button:hover{background:#def3eb;border-color:#83c3b4}
+.chat-message{max-width:min(100%,420px);box-sizing:border-box;padding:11px 13px;border:1px solid #e3edeb;border-radius:15px 15px 15px 5px;background:#f5f9f8}
+.chat-message.user{border-color:#cce9df;border-radius:15px 15px 5px 15px;background:#e0f4ec}
+#cosmo-chat .chat-copy{border:0;background:transparent;color:#00665e;padding:2px 0;cursor:pointer}
+.chat-composer{border-radius:16px;background:#f4f9f7}
+#cosmo-chat :is(button,a):focus-visible{outline:2px solid #008879;outline-offset:2px}
+@media(max-width:420px){.chat-preview-link{margin-right:0;font-size:.75rem}.chat-greeting{gap:6px}.chat-message{max-width:100%}}
+/* cosmo-chat-style-end */
+</style>
+<script src="/department-context.js" defer></script>
+<script src="/cosmo.js" defer></script>
+</head>
+<body>
+<header><a href="/cancel-save" id="ren-dashboard-link">← Cancel Save Dashboard</a><span>Ren</span></header>
+<main>
+  <section class="hero"><h1>Ren</h1><p>Daily performance and shareable briefings from your Cancel Save uploads.</p></section>
+  <section class="panel" id="empty" hidden><h2>No reporting data in this browser</h2><p>Upload your department Excel file in the dashboard, then return to Ren.</p><a href="/#data-tools">Open Data Studio</a></section>
+  <div id="report" hidden>
+    <div class="controls"><label for="day">Reporting date</label><select id="day"></select><span id="comparison"></span></div>
+    <dl class="cards" id="metrics" aria-label="Daily metrics"></dl>
+    <section class="panel"><h2>Daily trend</h2><p>Up to seven reporting dates through the selected date.</p><div class="table"><table id="trend" aria-label="Daily performance trend"></table></div></section>
+    <section class="panel"><h2>Representative performance</h2><div class="table"><table id="reps" aria-label="Representative performance"></table></div></section>
+    <section class="panel"><h2>Ready-to-share briefing</h2><p class="brief" id="brief"></p><button type="button" id="copy">Copy briefing</button><span id="copy-status" role="status"></span></section>
+  </div>
+</main>
+<button type="button" id="cosmo-launch" aria-label="Open Ren chat" aria-haspopup="dialog">
+  <span class="cosmo-bot" aria-hidden="true"><span class="bot-face"><i></i><i></i></span></span>
+  <span class="bot-base" aria-hidden="true"></span>
+  <span class="bot-trophy" aria-hidden="true" hidden>🏆</span>
+  <span class="bot-window" aria-hidden="true"><span class="bot-cloth"></span><span class="bot-shine">✦</span></span>
+</button>
+<dialog id="cosmo-chat" aria-labelledby="ask-title">
+  <header class="chat-header">
+    <h2 id="ask-title">Ren</h2>
+    <a class="chat-preview-link" href="/diagram-preview.html" target="_blank" rel="noopener">Diagram example</a>
+    <div class="chat-greeting" aria-hidden="true">
+      <span class="chat-hi" id="ren-greeting" hidden>Hi!</span>
+      <span class="chat-avatar"><span><i></i><i></i></span></span>
+    </div>
+    <button type="button" id="chat-close" aria-label="Close Ren chat">×</button>
+  </header>
+  <div id="ren-dashboard-actions" class="chat-dashboard-actions" role="group" aria-label="Dashboard shortcuts" hidden>
+    <button type="button" id="ren-show-issued">Show Appointments Issued</button>
+    <button type="button" id="ren-open-huddle">Open this week’s Huddle</button>
+  </div>
+  <div id="chat-messages" role="log" aria-label="Conversation" tabindex="0">
+    <div class="chat-welcome">
+      <p>How can I help?</p>
+      <div class="chat-starters" aria-label="Suggested prompts">
+        <button type="button" data-cosmo-prompt="Summarize this week’s revenue and cancellation trends.">Summarize this week</button>
+        <button type="button" data-cosmo-prompt="Compare revenue and cancellation rates this month and last month. Include the numbers behind each rate.">Compare months</button>
+        <button type="button" data-cosmo-prompt="Draft a short follow-up plan based on the latest reporting trends.">Draft a follow-up plan</button>
+      </div>
+    </div>
+  </div>
+  <form id="ask-form">
+    <div class="chat-composer">
+      <label for="ask-question" class="sr-only">Message Ren</label>
+      <textarea required id="ask-question" maxlength="1200" rows="2" placeholder="Message Ren…" autofocus></textarea>
+      <button id="ask-submit" type="submit" aria-label="Send message">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+      </button>
+    </div>
+    <div id="ask-status" role="status"></div>
+  </form>
+</dialog>
+</body>
+</html>

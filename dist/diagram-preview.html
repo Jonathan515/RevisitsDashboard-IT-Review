@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Ren builds a report</title>
+<style>
+body{margin:0;background:#f4f7fa;color:#132238;font:16px system-ui}main{max-width:900px;margin:8vh auto;padding:24px}h1{font-size:clamp(2rem,6vw,3.7rem);letter-spacing:-.05em;margin:0 0 12px}p{color:#526477;margin:0 0 24px}svg{display:block;width:100%;height:auto;background:#fff;border:1px solid #dbe4ec;border-radius:18px}text{font:16px system-ui;fill:#132238}.title{font-weight:750}.note{font-size:14px;fill:#526477}.connector{stroke:#007b70;stroke-width:2;fill:none}
+nav{margin-bottom:20px}a{color:#00665e}footer{margin-top:18px;font-size:.9rem;color:#526477}
+</style>
+<main>
+<nav aria-label="Dashboard navigation"><a href="/">Back to dashboard</a></nav>
+<h1>How Ren builds a report</h1>
+<p>Cancel Save Dashboard · Data flow</p>
+<svg viewBox="0 0 760 405" role="img" aria-labelledby="title desc">
+<title id="title">Ren report data flow</title>
+<desc id="desc">The Excel workbook stays in the browser. Ren combines the user's question with daily team totals, sends them to the site backend and Claude, and returns a draft for review.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 L6 4 L1 7" class="connector"/></marker></defs>
+<g fill="#f4f7fa" stroke="#dbe4ec"><rect x="35" y="37" width="210" height="70" rx="10"/><rect x="35" y="132" width="210" height="70" rx="10"/><rect x="305" y="80" width="205" height="80" rx="10"/><rect x="555" y="80" width="170" height="80" rx="10"/><rect x="555" y="250" width="170" height="70" rx="10"/></g>
+<rect x="305" y="276" width="205" height="80" rx="10" fill="#e4f6f1" stroke="#9ccfc3"/>
+<g class="connector" marker-end="url(#arrow)"><path d="M245 72 H274 V105 H302"/><path d="M245 167 H274 V135 H302"/><path d="M510 120 H552"/><path d="M640 160 V247"/><path d="M640 320 V341 H513"/></g>
+<g class="title"><text x="52" y="66">Excel upload</text><text x="52" y="161">Your question</text><text x="322" y="111">Ren in your browser</text><text x="572" y="111">Site backend</text><text x="572" y="280">Claude</text><text x="322" y="307">Draft for review</text></g>
+<g class="note"><text x="52" y="89">Workbook stays in browser</text><text x="52" y="184">Typed into chat</text><text x="322" y="135">Daily team totals + question</text><text x="572" y="135">Holds the API key</text><text x="572" y="303">Writes the response</text><text x="322" y="332">Copy or ask a follow-up</text></g>
+</svg>
+<footer>Design reference · <a href="https://github.com/cathrynlavery/diagram-design">Diagram Design</a></footer>
+</main>
+</html>

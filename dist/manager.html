@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>Manager View · Renewal by Andersen</title>
+ <link rel="stylesheet" href="/departments.css">
+ <link rel="stylesheet" href="/manager.css">
+ <!-- cosmo-chat-style -->
+ <script src="/cosmo.js" defer></script>
+ <script type="module" src="/manager.js"></script>
+ <script type="module" src="/manager-smart-search.js"></script>
+</head>
+<body data-ren-scope="manager">
+ <header class="site-header">
+  <div class="shell header-inner">
+   <nav aria-label="Reporting navigation"><a href="/">Departments</a><a href="/department-huddle">All-department huddle</a></nav>
+   <img src="/company-logo.png" class="manager-logo" alt="Renewal by Andersen" width="1182" height="455">
+  </div>
+ </header>
+ <main class="shell">
+  <header class="manager-heading">
+   <div>
+   <h1>Manager View</h1>
+   <p id="manager-period">Last completed calendar month</p>
+   </div>
+   <div class="manager-heading-actions">
+    <button id="manager-ask-ren" type="button">Ask Ren about this report</button>
+    <button id="manager-export-deck" type="button" hidden>Export PowerPoint</button>
+    <span id="manager-export-status" role="status"></span>
+   </div>
+  </header>
+  <p id="manager-status" role="status">Loading department performance…</p>
+  <button id="manager-retry" type="button" hidden>Try again</button>
+  <section class="manager-overview" id="manager-overview" aria-labelledby="manager-overview-title" hidden>
+   <div class="manager-overview-header">
+    <div><h2 id="manager-overview-title">Monthly performance</h2><p>Compare the same metric across departments.</p></div>
+    <label for="manager-metric">Metric <select id="manager-metric"></select></label>
+   </div>
+   <p class="manager-highlight" id="manager-highlight" role="status"></p>
+   <div class="manager-chart" id="manager-chart"></div>
+  </section>
+  <h2 class="manager-detail-heading" id="manager-detail-heading" hidden>Department breakdown</h2>
+  <div id="manager-departments" class="manager-departments" aria-label="Department performance"></div>
+ </main>
+ <!-- cosmo-dialog -->
+</body>
+</html>

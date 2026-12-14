@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-scope="__SCOPE__">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>__TITLE__ · Renewal by Andersen</title>
+ <link rel="stylesheet" href="/departments.css">
+ <script type="module" src="/departments.js"></script>
+</head>
+<body>
+ <header class="site-header">
+  <div class="shell header-inner">
+   <strong>Renewal by Andersen</strong>
+   <nav aria-label="Department workspaces">
+    <a href="/department-huddle" data-nav="all">Revisits Huddle</a>
+    <a href="/cancel-save" data-nav="cancel">Cancel Save</a>
+    <a href="/">Switch department</a>
+    <a href="/manager">Manager View</a>
+    <a href="/resale" data-nav="resale">Resale</a>
+    <a href="/revisits" data-nav="revisits">Revisits</a>
+   </nav>
+  </div>
+ </header>
+ <main class="shell">
+  <header class="hero">
+   <div><p id="workspace-type"></p><h1>__TITLE__</h1><p id="workspace-description"></p></div>
+   <button id="sample" type="button" aria-pressed="false">Try sample data</button>
+  </header>
+  <aside id="sample-notice" class="notice" hidden>Sample data is for this demo only.</aside>
+  <section class="toolbar" aria-label="Reporting period">
+   <label for="period-end">Week ending <input id="period-end" type="date" disabled></label>
+   <span id="period-label"></span>
+   <button type="button" id="print" disabled>Print / save PDF</button>
+  </section>
+  <p id="load-status" role="status">Loading department reports…</p>
+  <section aria-labelledby="totals-title">
+   <h2 id="totals-title">Totals from reporting departments</h2><p id="coverage"></p>
+   <div id="metrics" class="metrics"></div>
+  </section>
+  <section class="panel" aria-labelledby="breakdown-title">
+   <h2 id="breakdown-title">Department breakdown</h2><div class="table-scroll"><table id="breakdown"></table></div>
+  </section>
+
+ </main>
+</body>
+</html>
