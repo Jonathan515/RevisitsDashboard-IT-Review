@@ -1,3 +1,4 @@
+import {dailyChest} from './chest.mjs';
 import assets from './assets.mjs';
 
 const keys = ['contacts', 'attempts', 'sets', 'issued', 'canceled', 'netIssued', 'demos', 'orders', 'revenue',
@@ -390,6 +391,42 @@ async function applyQuestDemoReset(request,env,user,today) {
   ]);
 }
 
+async function questLeague(request,env,department){
+  const user=request.headers.get('oai-authenticated-user-id');
+  if(!user)return json({error:'Sign in to see your department.'},401);
+  if(request.method!=='GET')return json({error:'Method unavailable.'},405);
+  const today=checkpointCalendar.format(new Date());
+  const dept=department||'cancel';
+  const week=new URL(request.url).searchParams.get('period')!=='all';
+  const table=department?'department_quest_check':'supervisor_quest_check';
+  const sql=`WITH daily AS (
+    SELECT user_id,quest_date,count(*) AS n FROM ${table}
+    WHERE ${department?'department=? AND ':''}quest_date<=?
+    GROUP BY user_id,quest_date
+  ), earnings AS (
+    SELECT user_id, SUM(25*n+CASE WHEN n=3 THEN 25 ELSE 0 END) AS xp,
+      SUM(CASE WHEN quest_date>=date(?,'-6 days') THEN 25*n+CASE WHEN n=3 THEN 25 ELSE 0 END ELSE 0 END) AS recent
+    FROM daily GROUP BY user_id
+    UNION ALL
+    SELECT user_id,COUNT(*)*?,0 FROM bonus_mission_submission WHERE department=? AND status='approved' GROUP BY user_id
+  ), totals AS (
+    SELECT user_id,sum(xp) AS lifetime,sum(${week?'recent':'xp'}) AS points FROM earnings GROUP BY user_id
+  ), ranked AS (
+    SELECT *,rank() OVER(ORDER BY points DESC) AS place,
+      row_number() OVER(ORDER BY points DESC,user_id) AS pos,count(*) OVER() AS players FROM totals WHERE points>0
+  ) SELECT * FROM ranked WHERE pos<=10 OR user_id=? ORDER BY pos`;
+  try{
+    const data=await env.DB.prepare(sql).bind(...(department?[dept]:[]),today,today,bonusMissionXP,dept,user).all();
+    const entries=await Promise.all(data.results.map(async r=>{
+      const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('quest-league:'+dept+':'+r.user_id));
+      const bytes=new Uint8Array(hash);
+      const alias=['Comet','Falcon','Nova','Lynx','Ember','Orion','Puma','Finch'][bytes[0]%8]+' '+(1000+((bytes[1]*256+bytes[2])%9000));
+      return {alias,me:r.user_id===user,place:r.place,points:r.points,level:Math.floor(r.lifetime/300)};
+    }));
+    return json({entries,players:data.results[0]?.players||0});
+  }catch{return json({error:'Leaderboard temporarily unavailable.'},503)}
+}
+
 async function supervisorQuest(request,env,department) {
   const user = request.headers.get('oai-authenticated-user-id');
   if (!user) return json({error:'Sign in to access Daily Quest.'},401);
@@ -436,14 +473,18 @@ async function supervisorQuest(request,env,department) {
         VALUES (${placeholder}?,?,?,?) ON CONFLICT(${prefix}user_id,quest_date,task) DO NOTHING`)
         .bind(...departmentArgs,user,today,task,new Date().toISOString()).run();
     }
-    const [checks,totals,bonuses] = await env.DB.batch([
+    const [checks,totals,bonuses,community,week] = await env.DB.batch([
       env.DB.prepare(`SELECT task FROM ${questTable} WHERE ${departmentFilter}user_id = ? AND quest_date = ?`).bind(...departmentArgs,user,today),
       env.DB.prepare(`SELECT COALESCE(SUM(count*25 + CASE WHEN count=3 THEN 25 ELSE 0 END),0) AS xp,
           COALESCE(SUM(CASE WHEN count=3 THEN 1 ELSE 0 END),0) AS completed_days
         FROM (SELECT COUNT(*) AS count FROM ${questTable} WHERE ${departmentFilter}user_id = ? GROUP BY quest_date)`).bind(...departmentArgs,user),
       env.DB.prepare("SELECT COUNT(*) AS count FROM bonus_mission_submission WHERE department=? AND user_id=? AND status='approved'").bind(department??'cancel',user),
+      env.DB.prepare(`SELECT COUNT(*) AS tasks FROM ${questTable} WHERE ${departmentFilter}quest_date BETWEEN date(?,'-6 days') AND ?`).bind(...departmentArgs,today,today),
+      env.DB.prepare(`SELECT COUNT(*) AS tasks FROM ${questTable} WHERE ${departmentFilter}user_id=? AND quest_date BETWEEN date(?,'-6 days') AND ?`).bind(...departmentArgs,user,today,today),
     ]);
-    return json({today,reportDate,focus,available,checked:checks.results.map(row=>row.task),
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('season-style:'+user));
+    const profileKey=Array.from(new Uint8Array(digest,0,12),byte=>byte.toString(16).padStart(2,'0')).join('');
+    return json({profileKey,teamTasks:community.results[0].tasks,weekTasks:week.results[0].tasks,approvedMissions:bonuses.results[0].count,today,reportDate,focus,available,checked:checks.results.map(row=>row.task),
       xp:totals.results[0].xp+bonuses.results[0].count*bonusMissionXP,completedDays:totals.results[0].completed_days});
   } catch { return json({error:'Could not load or save Daily Quest. Try again.'},503); }
 }
@@ -489,6 +530,16 @@ async function readDepartmentPerformance(env) {
           CASE WHEN SUM(CASE WHEN ${issuedPair} THEN json_extract(payload,'$.sets') END)>0
             THEN SUM(CASE WHEN ${issuedPair} THEN json_extract(payload,'$.sets') END) END AS issuedPerSet
       FROM reports GROUP BY department,substr(date,1,7)`).bind(...range,...range).all();
+  const {results:daily}=await env.DB.prepare(`
+    WITH points AS (
+      SELECT 'cancel' AS department,date,payload FROM shared_reporting WHERE date BETWEEN ? AND ? AND rep <> '(team total)'
+      UNION ALL
+      SELECT department,date,payload FROM department_reporting WHERE date BETWEEN ? AND ? AND rep <> '(team total)'
+    )
+    SELECT department,date,SUM(json_extract(payload,'$.issued')) AS issued FROM points
+    WHERE json_type(payload,'$.issued') IN ('integer','real') GROUP BY department,date ORDER BY date
+  `).bind(...range,...range).all();
+  for(const row of results)row.spark=daily.filter(p=>p.department===row.department&&p.date.startsWith(row.month)).map(p=>p.issued);
   return {periods,results};
 }
 
@@ -572,7 +623,7 @@ async function bonusMissions(request,env,department,path) {
   if(!env.DB) return json({error:'Mission storage is unavailable.'},503);
   const canReview=canPublishTeamData(request,env);
   const url=new URL(request.url);
-  if(request.method==='POST'&&request.headers.get('Origin')!==url.origin) return json({error:'Open Operations Seasons to continue.'},403);
+  if(request.method==='POST'&&request.headers.get('Origin')!==url.origin) return json({error:'Open Ren’s Quest Hub to continue.'},403);
   try {
     if(path==='/api/bonus-missions/file'&&request.method==='GET') {
       const row=await env.DB.prepare('SELECT user_id,filename,file_base64 FROM bonus_mission_submission WHERE id=? AND department=?')
@@ -643,6 +694,19 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const {pathname} = url;
+    // The hosting gateway supplies the signed-in ChatGPT identity.
+    const read = request.method === 'GET' || request.method === 'HEAD';
+    const redirect = location => new Response(null,{status:303,headers:{Location:location,'Cache-Control':'no-store'}});
+    if (!request.headers.get('oai-authenticated-user-id') || !request.headers.get('oai-authenticated-user-email')) {
+      if (!read || pathname.startsWith('/api/')) return json({error:'Sign in with ChatGPT.'},401);
+      const destination = ['/', '/manager', '/seasons', '/department-huddle', ...Object.keys(workspacePages)].includes(pathname)
+        ? pathname + url.search : '/';
+      return redirect('/signin-with-chatgpt?return_to='+encodeURIComponent(destination));
+    }
+    if (['/login','/setup-login','/logout'].includes(pathname)) {
+      if (!read) return json({error:'This sign-in method has been retired.'},410);
+      return redirect(pathname==='/logout'?'/signout-with-chatgpt?return_to=%2F':'/');
+    }
     const department = url.searchParams.get('department');
     if (pathname.startsWith('/api/') && department!==null && !['resale','revisits'].includes(department)) {
       return json({error:'Unknown reporting department.'},404);
@@ -651,6 +715,8 @@ export default {
     if (pathname === '/api/team-territory') return sharedTerritory(request, env, department);
     if (pathname === '/api/team-data') return sharedReporting(request, env, department);
     if (['/api/bonus-missions','/api/bonus-missions/file','/api/bonus-missions/review'].includes(pathname)) return bonusMissions(request,env,department??'cancel',pathname);
+    if (pathname === '/api/daily-chest') return dailyChest(request,env.DB,checkpointCalendar.format(new Date()),json);
+    if (pathname === '/api/quest-league') return questLeague(request,env,department);
     if (pathname === '/api/supervisor-quest') return supervisorQuest(request,env,department);
     if (pathname === '/api/shift-checkpoint' && !department) return shiftCheckpoint(request, env);
     if (pathname === '/api/manager/ask' && !department) return ask(request, env, null, true);
@@ -664,11 +730,16 @@ export default {
     if (!Object.hasOwn(assets,assetPath)) return new Response('Not found', {status: 404});
     const asset = assets[assetPath];
     if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, {status: 405});
+    const cacheHeaders = asset.cacheControl ? {'Cache-Control':asset.cacheControl} : {};
+    if(asset.etag){
+      cacheHeaders.ETag=asset.etag;
+      if(request.headers.get('If-None-Match')?.split(/,\s*/).includes(asset.etag))return new Response(null,{status:304,headers:cacheHeaders});
+    }
     const body = request.method === 'HEAD' ? null : workspace || renWorkspace ? workspaceMarkup(asset.body,workspace || renWorkspace) :
-      isHuddle ? asset.body.replaceAll('__SCOPE__','all').replaceAll('__TITLE__','Revisits Huddle') :
+      isHuddle ? asset.body.replaceAll('__SCOPE__','all').replaceAll('__TITLE__','Command Center') :
       asset.encoding === 'base64' ? Uint8Array.from(atob(asset.body),byte=>byte.charCodeAt(0)) : asset.body;
     return new Response(body, {
-      headers: {'Content-Type': asset.type, ...(asset.cacheControl && {'Cache-Control':asset.cacheControl})},
+      headers: {'Content-Type': asset.type, ...cacheHeaders},
     });
   },
 };

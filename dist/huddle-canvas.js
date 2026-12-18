@@ -42,13 +42,13 @@ export function mountCanvas(host, setVisible, storagePrefix = 'cancelsave.huddle
     const request = ++generation;
     host.hidden = false;
     setVisible(true);
-    host.replaceChildren(element('p', 'Loading the weekly board…'));
+    host.replaceChildren(element('p', 'Loading the huddle board…'));
     try {
       const {Y} = await getStore();
       if (request !== generation) return;
       const doc = new Y.Doc();
       release = () => doc.destroy();
-      const storageKey = storagePrefix + evidence.week + (evidence.sample ? '.sample' : '');
+      const storageKey = storagePrefix + evidence.week + (evidence.days===7?"":".n"+evidence.days) + (evidence.sample ? '.sample' : '');
       let storageAvailable = true;
       try {
         const saved = localStorage.getItem(storageKey);
@@ -91,7 +91,7 @@ export function mountCanvas(host, setVisible, storagePrefix = 'cancelsave.huddle
         const details = element('details');
         details.append(element('summary', 'Reporting dates'),
           element('p', 'Included: ' + (snapshot.dates.join(', ') || 'None')),
-          element('p', 'Matched to prior week: ' + (snapshot.matched.join(', ') || 'None')),
+          element('p', 'Matched to prior period: ' + (snapshot.matched.join(', ') || 'None')),
           element('p', 'Change on matched dates: ' + snapshot.change));
         card.append(details);
         return card;
@@ -149,7 +149,7 @@ export function mountCanvas(host, setVisible, storagePrefix = 'cancelsave.huddle
         const items = changes();
         decisionList.replaceChildren(...(items.length
           ? items.map(addDecisionCard)
-          : [element('p', 'No decisions recorded for this week.', 'hc-empty')]));
+          : [element('p', 'No decisions recorded for this period.', 'hc-empty')]));
       }
 
       const form = element('form', '', 'hc-form');
@@ -186,7 +186,31 @@ export function mountCanvas(host, setVisible, storagePrefix = 'cancelsave.huddle
         showDecisions();
         note.focus();
       };
-      decisionsLane.append(decisionList, form);
+      const carry=element('div','','hc-list');
+      decisionsLane.append(carry,decisionList, form);
+      pendingBoards(storagePrefix,evidence.week,evidence.sample).then(items=>{
+        if(request!==generation||!items.length)return;
+        carry.append(element('h4','From earlier huddles'));
+        for(const item of items){
+          const card=element('div','','hc-form');
+          card.append(element('strong',item.text),element('p',item.owner+' · Review '+item.date));
+          const base=item.baseline;
+          if(base?.days===evidence.days&&base.dates.length===evidence.dates.length&&Number.isFinite(base.raw)&&Number.isFinite(evidence.raw)){
+            const change=evidence.raw-base.raw;
+            card.append(element('small','Issued vs pinned period · '+(change>0?'+':'')+change));
+          }
+          card.append(action('Mark closed',()=>{
+            const original=new Y.Doc();
+            try{
+              Y.applyUpdate(original,decode(localStorage.getItem(item.key)));
+              const map=original.getMap('weekly-board');
+              map.set('decisions',map.get('decisions').map(d=>d.id===item.id?{...d,status:'Close'}:d));
+              localStorage.setItem(item.key,encode(Y.encodeStateAsUpdate(original)));card.remove();
+            }catch{notice.textContent='Unable to update follow-up.'}finally{original.destroy()}
+          }));
+          carry.append(card);
+        }
+      }).catch(()=>{notice.textContent='Earlier boards unavailable.'});
       lanes.append(evidenceLane, decisionsLane);
       showEvidence();
       showDecisions();
@@ -198,4 +222,23 @@ export function mountCanvas(host, setVisible, storagePrefix = 'cancelsave.huddle
     }
   }
   return {open, close};
+}
+
+// Read other date boards without copying decisions into the current one.
+export async function pendingBoards(prefix,before,sample) {
+  const items=[];
+  for(const key of Object.keys(localStorage)){
+    if(!key.startsWith(prefix))continue;
+    const suffix=key.slice(prefix.length),end=suffix.slice(0,10);
+    if(!/^\d{4}-\d\d-\d\d(\.n\d+)?(\.sample)?$/.test(suffix)||end>=before||suffix.endsWith('.sample')!==sample)continue;
+    const {Y}=await getStore(),doc=new Y.Doc();
+    try{
+      Y.applyUpdate(doc,decode(localStorage.getItem(key)));
+      const board=doc.getMap('weekly-board');
+      for(const decision of board.get('decisions')||[])if(decision.status!=='Close'){
+        items.push({...decision,end,key,baseline:board.get('pinned')});
+      }
+    }catch{}finally{doc.destroy()}
+  }
+  return items.sort((a,b)=>a.date.localeCompare(b.date));
 }

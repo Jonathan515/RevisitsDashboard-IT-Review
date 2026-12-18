@@ -16,9 +16,9 @@ const metrics = [
   {key: 'revenue', label: 'Net order revenue'},
 ];
 
-export function buildHuddle(rows, end, aggregate) {
+export function buildHuddle(rows, end, aggregate, size=7) {
   if (!validDate(end)) return null;
-  const from = shiftDate(end, -6), priorFrom = shiftDate(end, -13), priorEnd = shiftDate(end, -7);
+  const from = shiftDate(end, 1-size), priorFrom = shiftDate(end, 1-size*2), priorEnd = shiftDate(end, -size);
   const relevant = rows.filter(row => validDate(row.date) && row.date >= priorFrom && row.date <= end);
   const source = relevant.some(row => !row.sample) ? relevant.filter(row => !row.sample) : relevant;
   const current = source.filter(row => row.date >= from);
@@ -27,8 +27,8 @@ export function buildHuddle(rows, end, aggregate) {
   const currentDates = [...new Set(current.map(row => row.date))].sort();
   const priorDates = [...new Set(prior.map(row => row.date))].sort();
   const priorSet = new Set(priorDates);
-  const matched = currentDates.filter(date => priorSet.has(shiftDate(date, -7)));
-  const pairedPrior = new Set(matched.map(date => shiftDate(date, -7)));
+  const matched = currentDates.filter(date => priorSet.has(shiftDate(date, -size)));
+  const pairedPrior = new Set(matched.map(date => shiftDate(date, -size)));
   const all = aggregate(current);
   const comparison = matched.length ? aggregate(current.filter(row => matched.includes(row.date))) : {};
   const baseline = matched.length ? aggregate(prior.filter(row => pairedPrior.has(row.date))) : {};
@@ -77,31 +77,34 @@ export function mountHuddle({read, aggregate, logo, title = 'Cancel Save Huddle'
     get('huddle-title').textContent = visible ? 'Huddle Canvas' : title;
     if (!visible && dialog.open) canvasOpen.focus();
   },canvasStoragePrefix);
-  let latestBrief = null;
+  let latestBrief = null, size=7;
+  const mode=get('huddle-span');
+  mode.onchange=()=>{endDate.disabled=mode.value==='range';if(endDate.disabled)endDate.value=read().to;build()};
   canvasOpen.onclick = () => {
     if (!latestBrief) return;
     const snapshot = brief => {
       const issued = brief.metrics.find(metric => metric.key === 'issued');
-      return {week:brief.end,range:span(brief.from,brief.end),
+      return {week:brief.end,days:size,raw:issued.value,range:span(brief.from,brief.end),
         value:format('issued',issued.value),change:change(issued),
         dates:brief.currentDates.map(displayDate),matched:brief.matched.map(displayDate),sample:brief.sample};
     };
     const rows = read().rows.filter(row => Boolean(row.sample) === latestBrief.sample);
     const latest = rows.reduce((last,row) => validDate(row.date) && row.date > last ? row.date : last,'');
-    const newer = latest > latestBrief.end ? buildHuddle(rows,latest,aggregate) : null;
+    const newer = latest > latestBrief.end ? buildHuddle(rows,latest,aggregate,size) : null;
     canvas.open(snapshot(latestBrief), newer ? snapshot(newer) : null);
   };
   dialog.addEventListener('close',canvas.close);
 
   function build() {
     const current = read();
-    const brief = buildHuddle(current.rows,endDate.value,aggregate);
+    size=mode.value==='range'?1+(Date.parse(current.to)-Date.parse(current.from))/day:7;
+    const brief = size>0 ? buildHuddle(current.rows,endDate.value,aggregate,size):null;
     latestBrief = brief;
     report.replaceChildren();
     exportButton.disabled = !brief;
     canvasOpen.disabled = !brief;
     if (!brief) {
-      report.append(element('p','No reporting rows for this week. Choose a different week-ending date.'));
+      report.append(element('p','No reporting rows in this period. Try another date range.'));
       return;
     }
     report.append(element('h3',span(brief.from, brief.end)));
@@ -121,7 +124,7 @@ export function mountHuddle({read, aggregate, logo, title = 'Cancel Save Huddle'
       evidence.append(element('p','Matched values: ' + format(metric.key,metric.before) + ' → ' + format(metric.key,metric.now)));
       if (metric.key === 'close') {
         const fraction = totals => format('orders',totals.orders) + ' orders ÷ ' + format('demos',totals.demos) + ' demos';
-        evidence.append(element('p','Selected week: ' + fraction(metric.currentTotals)));
+        evidence.append(element('p','Selected period: ' + fraction(metric.currentTotals)));
         if (brief.matched.length) evidence.append(element('p','Matched dates: ' + fraction(metric.baseline) + ' → ' + fraction(metric.comparison)));
       }
       detail.append(summary,evidence);
@@ -132,7 +135,7 @@ export function mountHuddle({read, aggregate, logo, title = 'Cancel Save Huddle'
     action.append(element('h4','Next week’s focus: Appointments Issued'));
     const issued = brief.metrics.find(metric => metric.key === 'issued');
     const nextStep = issued.delta === null
-      ? 'Confirm issued counts are recorded each reporting day so you can compare weeks.'
+      ? 'Confirm issued counts are recorded each reporting day so you can compare periods.'
       : issued.delta < 0
         ? 'Review appointment sets that have yet to be issued and identify what’s holding them up.'
         : 'Check Appointments Issued daily and agree on when to review next week’s total.';
@@ -141,7 +144,7 @@ export function mountHuddle({read, aggregate, logo, title = 'Cancel Save Huddle'
   }
 
   function openWeek(weekEnding) {
-    endDate.value = weekEnding;
+    mode.value='week';endDate.disabled=false;endDate.value = weekEnding;
     build();
     if (!dialog.open) dialog.showModal();
     return true;
@@ -151,7 +154,9 @@ export function mountHuddle({read, aggregate, logo, title = 'Cancel Save Huddle'
     const {rows,to} = read();
     const dates = rows.filter(row => validDate(row.date)).map(row => row.date).sort();
     const lastInScope = dates.filter(date => date <= to).at(-1);
-    openWeek(lastInScope || dates.at(-1) || '');
+    if(validDate(read().from)&&validDate(to)&&read().from<=to){
+      mode.value='range';mode.onchange();dialog.showModal();
+    }else openWeek(lastInScope || dates.at(-1) || '');
   };
   endDate.onchange = build;
   get('huddle-close').onclick = () => dialog.close();

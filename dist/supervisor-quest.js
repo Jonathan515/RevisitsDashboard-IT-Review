@@ -1,4 +1,4 @@
-const xpPerLevel = 300;
+import {dressRen,checkLevelUp,xpPerLevel,badges,colors,medal,profile,taskIcon} from './rewards.js';
 const trophyDuration = 10000;
 const dateFormat = new Intl.DateTimeFormat('en-US',{weekday:'long',month:'short',day:'numeric',timeZone:'UTC'});
 const dateLabel = value => dateFormat.format(new Date(value+'T00:00:00Z'));
@@ -9,6 +9,45 @@ export function mountSupervisorQuest({openIssued,openHuddle,openSection,endpoint
   const panel=get('supervisor-quest'), ren=get('cosmo-launch'), announcement=get('quest-announcement');
   const trophy=ren?.querySelector('.bot-trophy');
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle=get('task-toggle');
+  function expand(open){
+    panel.classList.toggle('folded',!open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'Hide tasks':'Show tasks';
+  }
+  expand(false);
+  const foldKey=departmentKey('ren.tasks.expanded');
+  toggle.onclick=()=>{
+    const open=panel.classList.contains('folded');
+    expand(open);
+    try{localStorage.setItem(foldKey,String(open))}catch{}
+  };
+  const dept=new URL(endpoint,location.href).searchParams.get('department')||'cancel';
+  const seasonURL='/seasons?department='+dept;
+  const levelCard=get('quest-level');
+  const badgeLink=document.createElement('a');
+  badgeLink.href=seasonURL;
+  badgeLink.className='quest-profile-link';
+  badgeLink.title='Customize Ren and view rewards';
+  jump.after(badgeLink);
+  const toast=document.createElement('a');
+  toast.href=seasonURL;
+  toast.className='quest-reward';
+  toast.hidden=true;
+  document.body.append(toast);
+  let timer,requested=location.hash.match(/^#task-(issued|performance|huddle)$/)?.[1];
+  function showReward(previous,next){
+    const gain=next.xp-previous.xp;
+    if(gain<=0) return;
+    const {level,top}=profile(next,dept);
+    const up=level>Math.floor(previous.xp/xpPerLevel);
+    const title=up?'Level '+level+(level<badges.length?' · '+badges[top][0]+' unlocked':' reached'):next.checked.length===3?'Daily tasks complete':'Task complete';
+    toast.innerHTML=medal(top)+'<span><strong>'+title+'</strong>+'+gain+' XP · View rewards</span>';
+    toast.hidden=up;
+    announcement.textContent=title+'. You earned '+gain+' XP.';
+    clearTimeout(timer);
+    timer=setTimeout(()=>{toast.hidden=true},up?8000:4500);
+  }
   const visited=new Set();
   let state, busy=false, refreshing=false, collapsing=false, trophyTimeout;
 
@@ -22,20 +61,31 @@ export function mountSupervisorQuest({openIssued,openHuddle,openSection,endpoint
     const level = Math.floor(state.xp/xpPerLevel);
     const levelXp = state.xp%xpPerLevel;
     get('quest-level').hidden=false;
-    get('quest-level-rank').textContent='Level '+level;
+    const player=profile(state,dept);
+    const {prefs,rank,badge}=player;
+    dressRen(ren,player,dept,state);
+    panel.style.setProperty('--reward',colors[prefs.color]);
+    if(badgeLink.dataset.badge!==String(badge)){
+      levelCard.querySelector('.quest-level-emblem').innerHTML=medal(badge);
+      badgeLink.innerHTML=medal(badge)+'<span>Ren’s Quest Hub</span><span class="quest-profile-level"></span>';
+      badgeLink.dataset.badge=badge;
+    }
+    badgeLink.lastChild.textContent='Lv '+level;
+    badgeLink.setAttribute('aria-label','Ren’s Quest Hub · Level '+level+' · '+rank[1]+' · '+badges[badge][0]+' badge');
+    get('quest-level-rank').textContent='Lv '+level+' · '+rank[1];
     get('quest-xp').textContent=state.xp.toLocaleString()+' XP total';
     const levelProgress=get('quest-level-progress');
     levelProgress.max=xpPerLevel;
     levelProgress.value=levelXp;
     get('quest-level-next').textContent=(xpPerLevel-levelXp)+' XP to level '+(level+1);
-    jump.textContent=complete ? 'Quest complete · '+earned+' XP' : active ? 'Daily Quest · '+count+'/'+active : 'Daily Quest';
+    jump.textContent=complete ? 'Quest complete · '+earned+' XP' : 'Daily Tasks · '+count+'/3';
     jump.setAttribute('aria-label',complete ? jump.textContent+'. Open huddle recap.' : jump.textContent);
     jump.hidden=false;
     get('quest-earned').textContent='+'+earned+' XP today';
     get('quest-progress').value=count;
-    get('quest-progress').max=Math.max(active,1);
-    get('quest-progress').style.setProperty('--quest-step',100/Math.max(active,1)+'%');
-    get('quest-progress-label').textContent=active ? count+' of '+active+' available tasks complete' : 'Waiting for recent reporting data';
+    get('quest-progress').max=3;
+    get('quest-progress').style.setProperty('--quest-step',100/3+'%');
+    get('quest-progress-label').textContent=active ? count+' of 3 tasks complete' : 'Waiting for recent reporting data';
     get('quest-recap').hidden=!active || count!==active;
     get('quest-recap').textContent=count===3 ? 'Quest complete · 25 XP bonus earned' : 'All available tasks complete. Waiting for the remaining report.';
     get('quest-recap-button').hidden=!active || count!==active;
@@ -63,12 +113,30 @@ export function mountSupervisorQuest({openIssued,openHuddle,openSection,endpoint
   }
 
   function apply(next) {
+    checkLevelUp(next,dept,state);
+    if(!state||state.today!==next.today){
+      let open=false;
+      try{open=localStorage.getItem(foldKey)==='true'}catch{}
+      expand(open);
+    }
     if(state?.today!==next.today || state.checked.length>next.checked.length) {
       visited.clear();
       lowerTrophy();
     }
     state=next;
+    if(window.deskProfile!==next.profileKey){
+      window.deskProfile=next.profileKey;window.dispatchEvent(new Event("desk-profile"));
+    }
     render();
+    if(requested){
+      const row=list.querySelector('[data-task="'+requested+'"]');
+      requested=null;
+      if(row&&!panel.hidden){
+        expand(true);
+        row.scrollIntoView({block:'center'});
+        row.querySelector('button').focus({preventScroll:true});
+      }
+    }
   }
   async function load() {
     if(busy||refreshing) return;
@@ -127,6 +195,7 @@ export function mountSupervisorQuest({openIssued,openHuddle,openSection,endpoint
       if(!response.ok) throw new Error(next.error);
       const finished=next.checked.length===3;
       collapsing=finished&&!motion.matches&&typeof panel.animate==='function';
+      const previous=state;
       apply(next);
       if(finished) {
         celebrate();
@@ -134,6 +203,7 @@ export function mountSupervisorQuest({openIssued,openHuddle,openSection,endpoint
       } else {
         status.textContent='Task complete. You earned 25 XP.';
       }
+      showReward(previous,next);
     } catch(error) {
       status.textContent=error.message||'Could not save the check.';
     } finally {
@@ -145,6 +215,11 @@ export function mountSupervisorQuest({openIssued,openHuddle,openSection,endpoint
 
   for(const row of list.children) {
     const task=row.dataset.task;
+    row.querySelector('.quest-task-area').insertAdjacentHTML('beforebegin',taskIcon(task));
+    if(task==='issued'){
+      row.querySelector('.quest-task-area').textContent='Appointments';
+      row.querySelector('button').textContent='Review issued';
+    }
     row.querySelector('input').onchange=()=>check(task);
     row.querySelector('button').onclick=()=>{
       if(!state?.available[task]) return;
@@ -164,10 +239,13 @@ export function mountSupervisorQuest({openIssued,openHuddle,openSection,endpoint
       openHuddle(state.reportDate);
       return;
     }
+    expand(true);
     panel.scrollIntoView({block:'start'});
     get('quest-title').focus({preventScroll:true});
   };
   get('quest-recap-button').onclick=()=>openHuddle(state.reportDate);
+  window.addEventListener('pageshow',event=>{if(event.persisted) load()});
+  window.addEventListener('storage',event=>{if(state&&(event.key?.startsWith('ren-style:')||event.key?.startsWith('ren-vault:'))) render()});
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); });
   document.addEventListener('team-reporting-updated',load);
   setInterval(()=>{ if(!document.hidden) load(); },60000);

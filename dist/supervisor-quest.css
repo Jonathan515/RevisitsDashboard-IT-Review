@@ -109,3 +109,63 @@
 @media (prefers-reduced-motion:reduce), print {
  #cosmo-launch.quest-trophy-raised :is(.bot-trophy,.cosmo-bot) { animation:none; }
 }
+#supervisor-quest{--reward:#72f3cd;--quest-gold:var(--reward);--quest-track:#354758}
+#supervisor-quest .quest-command{
+ background:linear-gradient(100deg,#101f30 20%,transparent),linear-gradient(90deg,#ffffff0c 1px,transparent 1px) 0 0/28px 28px,linear-gradient(#ffffff0c 1px,transparent 1px) 0 0/28px 28px,linear-gradient(125deg,#112238,color-mix(in srgb,var(--reward) 19%,#14253a));
+ padding:18px clamp(16px,3vw,26px)
+}
+.quest-command .quest-level{flex-basis:305px;grid-template-columns:56px 1fr;background:#08152299;border:1px solid #ffffff36;border-radius:15px}
+.quest-command .quest-level-emblem{width:56px;height:auto;clip-path:none;background:none}
+#supervisor-quest .quest-task{gap:13px;padding:16px;border-radius:15px;box-shadow:0 3px 0 #0923330c}
+.quest-task-top{justify-content:flex-start}
+.quest-task-top svg{box-sizing:content-box;padding:7px;border-radius:10px;background:var(--quest-live-bg);color:var(--quest-live)}
+.quest-task-xp{margin-left:auto;border-radius:7px;padding:4px 8px;background:var(--quest-live-bg)}
+.quest-task-area,.quest-task-help,.quest-task-status{font-size:.875rem}
+.quest-task-help{margin-top:5px;line-height:1.45}
+.quest-task-name{font-size:1rem}
+#supervisor-quest .quest-task-actions{border-top:1px solid var(--line);padding-top:12px;gap:8px}
+#supervisor-quest .btn{border-radius:9px;font-size:.875rem}
+#supervisor-quest .quest-task[data-state=available] .btn{background:var(--quest-live);color:var(--quest-live-bg)}
+#supervisor-quest .quest-task[data-state=reviewed] label{cursor:pointer}
+#supervisor-quest .quest-task[data-state=reviewed] input{outline:3px solid var(--quest-live);outline-offset:2px}
+#supervisor-quest .quest-task:focus-within{box-shadow:0 0 0 2px var(--quest-live)}
+.quest-profile-link,.quest-reward{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:700;text-decoration:none;border-radius:11px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
+.quest-reward:not([hidden]){position:fixed;top:18px;left:50%;transform:translateX(-50%);max-width:94vw;background:#102135;color:#94f6d4;box-shadow:0 12px 45px #06182855;border:1px solid #7ec9b6;z-index:2147483646;padding:10px 18px;gap:14px;white-space:normal;font-size:.9rem}
+.quest-reward strong{display:block;color:white;font-size:1rem}
+.quest-reward svg{width:55px;flex:none}
+@media(prefers-reduced-motion:no-preference){
+ .quest-reward:not([hidden]){animation:reward-drop .42s ease-out}
+ @keyframes reward-drop{from{opacity:0;transform:translate(-50%,-24px) scale(.94)}}
+ .quest-task{transition:background .22s,border-color .22s,box-shadow .22s}
+}
+@media print{.quest-profile-link,.quest-reward{display:none!important}}
+.quest-reward[hidden],.quest-profile-link:empty{display:none!important}
+@media(max-width:650px){
+ .cx37-workspace,.cx37-actions{flex-wrap:wrap}
+ .cx37-actions{max-width:100%}
+}
+
+.cx37-actions .quest-profile-link {
+  min-height:36px;
+  padding:5px 9px;
+  border-radius:9px;
+  background:var(--card);
+  color:var(--ink);
+  font-size:.82rem;
+  line-height:1.2;
+}
+.cx37-actions .quest-profile-link svg { width:21px;flex:none }
+.cx37-actions .quest-profile-link:hover {
+  background:color-mix(in srgb,var(--acc) 8%,var(--card));
+  border-color:var(--acc);
+  color:var(--acc);
+}
+.quest-profile-level {
+  padding:2px 5px;
+  border-radius:5px;
+  background:var(--bg);
+  color:var(--mute);
+  font-size:.75rem;
+  font-variant-numeric:tabular-nums;
+}
+#supervisor-quest .quest-task:hover{border-color:var(--quest-accent)}

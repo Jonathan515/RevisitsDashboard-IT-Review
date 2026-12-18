@@ -91,3 +91,27 @@ body[data-ren-scope="manager"] main { padding-bottom:104px; }
 #manager-export-status { flex-basis:100%;font-size:.875rem;color:inherit; }
 #manager-export-status:empty { display:none; }
 @media print { .manager-heading-actions { display:none; } }
+@media screen {
+ .manager-heading{padding:clamp(18px,3vw,32px);border-radius:18px;align-items:center;box-shadow:none}
+ .manager-heading h1{font-size:clamp(1.85rem,4vw,2.6rem)}
+ .manager-heading-actions #manager-export-status{color:#fff}
+ .manager-overview{box-shadow:none;border-radius:18px}
+ .manager-card{padding:16px 20px;border:1px solid var(--line);border-left:4px solid var(--department-accent);border-radius:13px}
+ .manager-card-header{align-items:center}
+ .manager-card-header a{color:var(--department-accent);font-size:.9rem;font-weight:600}
+ .manager-card .manager-assessment{color:var(--mute);font-size:.94rem;font-weight:500}
+ .manager-card summary{cursor:pointer;width:fit-content;padding:10px 0 4px;font-size:.92rem;font-weight:650;color:var(--department-accent)}
+ .manager-card details[open] summary{margin-top:12px;border-top:1px solid var(--line);width:100%}
+}
+
+.manager-departments .manager-card {background:linear-gradient(130deg,color-mix(in srgb,var(--department-accent) 6%,var(--card)),var(--card) 45%);box-shadow:0 9px 26px #041d2910;border-radius:18px}
+.manager-card :is(td,dd,strong){font-variant-numeric:tabular-nums}
+.team-matrix{margin:16px auto;overflow:auto;padding:16px 20px;border:1px solid #95afac70;border-radius:16px}
+.team-matrix summary{cursor:pointer;font-weight:650}
+.team-matrix table{margin-top:14px;width:100%;border-spacing:4px}
+.team-matrix :is(td,th){padding:10px;text-align:center;border-radius:8px}
+.team-matrix [data-delta=up]{background:#cef5df;color:#11593c}
+.team-matrix [data-delta=down]{background:#ffe4dc;color:#993828}
+
+:is(button,a,input,select,textarea,[role=button]):focus-visible{outline:3px solid #2098e3;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+button,a,[role=button]{touch-action:manipulation}

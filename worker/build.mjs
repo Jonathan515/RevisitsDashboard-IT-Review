@@ -1,14 +1,20 @@
+import {tiers,loot} from '../dist/treasures.js';
 import {createHash} from 'node:crypto';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 
 const assets = {};
-for (const file of ['index.html', 'cosmo.html', 'cosmo.js', 'diagram-preview.html', 'huddle.js', 'huddle-canvas.js', 'huddle-canvas.css', 'huddle-canvas-store.js', 'huddle-canvas-notices.txt', 'supervisor-quest.js', 'supervisor-quest.css', 'reporting-import.js', 'departments.html', 'departments.js', 'departments.css', 'workspace.html', 'seasons.html', 'seasons.css', 'seasons.js', 'bonus-missions.js', 'workspace-themes.css', 'department-context.js', 'workspace-chooser.css', 'chooser-ren.js', 'operations-board.js', 'manager-smart-search.js', 'monthly-change.js', 'manager.html', 'manager.js', 'manager-deck.js', 'manager.css']) {
+for (const file of ['treasures.js','chest.js','desk.js','desk.css','index.html', 'cosmo.html', 'cosmo.js', 'diagram-preview.html', 'huddle.js', 'huddle-canvas.js', 'huddle-canvas.css', 'huddle-canvas-store.js', 'huddle-canvas-notices.txt', 'supervisor-quest.js', 'supervisor-quest.css', 'reporting-import.js', 'departments.html', 'departments.js', 'departments.css', 'bridge.css', 'workspace.html', 'seasons.html', 'seasons.css', 'seasons.js', 'rewards.js', 'bonus-missions.js', 'workspace-themes.css', 'department-context.js', 'workspace-chooser.css', 'chooser-ren.js', 'operations-board.js', 'manager-smart-search.js', 'monthly-change.js', 'mosaic-core.js', 'manager.html', 'manager.js', 'manager-deck.js', 'manager.css']) {
   assets['/' + file] = {
     body: await readFile(new URL('../dist/' + file, import.meta.url), 'utf8'),
     type: file.endsWith('.html') ? 'text/html; charset=utf-8' :
       file.endsWith('.css') ? 'text/css; charset=utf-8' :
       file.endsWith('.txt') ? 'text/plain; charset=utf-8' : 'text/javascript; charset=utf-8',
   };
+}
+assets['/manager.css'].body += '\n' + await readFile(new URL('../dist/ren-mini.css',import.meta.url),'utf8');
+const promotionStyles = await readFile(new URL('../dist/promotion.css', import.meta.url), 'utf8');
+for (const path of ['/seasons.css', '/supervisor-quest.css']) {
+  assets[path].body += '\n' + promotionStyles + '\n' + await readFile(new URL('../dist/ren-mini.css', import.meta.url), 'utf8');
 }
 function fingerprintedAsset(name, extension, asset) {
   const hash = createHash('sha256').update(asset.body).digest('hex').slice(0, 16);
@@ -17,6 +23,13 @@ function fingerprintedAsset(name, extension, asset) {
   return path;
 }
 
+for(const slot of ['hat','pet','charm']){
+  const file='ren-'+slot+'-v3.webp';
+  const bytes=await readFile(new URL('../dist/'+file,import.meta.url));
+  assets['/'+file]={body:bytes.toString('base64'),type:'image/webp',encoding:'base64',cacheControl:'private, max-age=604800, immutable'};
+}
+const fleet=await readFile(new URL('../dist/fleet.webp',import.meta.url));
+assets['/fleet.webp']={body:fleet.toString('base64'),type:'image/webp',encoding:'base64'};
 const companyLogo = await readFile(new URL('../dist/company-logo.png', import.meta.url));
 const logo = {body:companyLogo.toString('base64'), type:'image/png', encoding:'base64'};
 assets['/company-logo.png'] = logo;
@@ -52,7 +65,7 @@ assets['/index.html'].body = dashboard
   .replace('<!-- cosmo-chat-style -->', () => '<style>' + style + '</style>')
   .replace('<!-- cosmo-dialog -->', () => launcher + '\n' + dialog);
 const managerDialog = dialog.replace('<p>How can I help?</p>',
-  '<p>Need help with this data or want me to compile a report?</p>')
+  '<p>What would you like to compare?</p>')
   .replace(/<div class="chat-starters"[\s\S]*?<\/div>/, () => `<div class="chat-starters" aria-label="Suggested prompts">
     <button type="button" data-cosmo-prompt="Compare departments">Compare departments</button>
     <button type="button" data-cosmo-prompt="Show biggest changes">Show biggest changes</button>
@@ -82,8 +95,15 @@ const previewPage = assets['/index.html'].body
     '<strong>RanjUI preview</strong><a class="btn btn-outline" href="/">Back to standard view</a></section>');
 assets['/ranjui-preview'] = {...assets['/index.html'], body: previewPage};
 assets['/ranjui-license'] = {body: ranjLicense, type: 'text/plain; charset=utf-8'};
+// Validate static files on repeat visits. Personalized pages and APIs stay outside this path.
+for(const asset of Object.values(assets)){
+  if(asset.cacheControl || asset.type.startsWith('text/html'))continue;
+  asset.etag='W/"'+createHash('sha256').update(asset.body).digest('hex').slice(0,32)+'"';
+  asset.cacheControl='private, no-cache';
+}
+const chestSource=(await readFile(new URL('./chest.mjs',import.meta.url),'utf8')).replace("import {loot,tiers} from '../dist/treasures.js';",()=>'const tiers='+JSON.stringify(tiers)+',loot='+JSON.stringify(loot.map(({id,tier})=>({id,tier})))+';');
 const source = await readFile(new URL('./index.mjs', import.meta.url), 'utf8');
 const output = new URL('../dist/server/', import.meta.url);
 await mkdir(output, {recursive: true});
 await writeFile(new URL('index.js', output),
-  source.replace("import assets from './assets.mjs';", () => 'const assets = ' + JSON.stringify(assets) + ';'));
+  source.replace("import {dailyChest} from './chest.mjs';",()=>chestSource.replaceAll('export ','')).replace("import assets from './assets.mjs';", () => 'const assets = ' + JSON.stringify(assets) + ';'));

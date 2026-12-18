@@ -1,0 +1,43 @@
+#supervisor-desk{width:min(750px,94vw);max-height:90dvh;padding:0;border:1px solid #789f9145;border-radius:22px;background:#f7faf8;color:#152e26;box-shadow:0 22px 90px #001c2244;font:15px/1.45 system-ui;overscroll-behavior:contain}
+#supervisor-desk::backdrop{background:#041c24a6;backdrop-filter:blur(6px)}
+#supervisor-desk header,#supervisor-desk nav,.desk-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#supervisor-desk header{background:#113e31;color:white;justify-content:space-between;padding:14px 22px;font-size:18px}
+#supervisor-desk nav{padding:14px 18px 0}
+#supervisor-desk section{padding:18px 23px 27px}
+#supervisor-desk :is(h2,h3,p){color:inherit;margin:12px 0}
+#supervisor-desk :is(button,input,select),.desk-events button,#huddle-span{border:1px solid #728c8038;border-radius:10px;background:white;font:600 13px system-ui;padding:9px 11px;min-width:0;color:#194b3c;accent-color:#158168}
+#supervisor-desk button,.desk-events button{cursor:pointer;margin:2px}
+#supervisor-desk button:is(:hover,[aria-pressed=true]){background:#17694e;color:white}
+.desk-grid,.desk-fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));margin:14px 0}
+.desk-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.desk-fields label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}
+.desk-grid>div,.desk-entry{background:#e4f1eb;color:#285144;border-radius:13px;font-size:13px;padding:14px;margin:3px 0}
+.desk-grid strong{display:block;font-size:clamp(18px,2vw,26px);letter-spacing:-.04em}
+#supervisor-desk svg{display:block;width:100%;color:#159777;background:linear-gradient(transparent,#82dfb41a);margin-bottom:14px}
+#supervisor-desk.meeting{width:96vw;height:94dvh}
+#supervisor-desk.meeting .desk-grid{grid-template-columns:repeat(3,1fr)}
+#supervisor-desk.meeting strong{font-size:clamp(18px,3vw,46px)}
+#supervisor-desk table{width:100%;min-width:0;font-size:13px}
+#supervisor-desk :is(th,td){padding:8px 3px;background:none;color:inherit;text-align:right;white-space:normal}
+#supervisor-desk :is(th,td):first-child{text-align:left}
+.rep-line{display:inline-block;vertical-align:middle;width:76px;height:24px;overflow:visible;color:var(--acc);margin-left:8px}
+.desk-hide{display:none!important}
+.desk-hide+.card,.g2:has(>.desk-hide)>.card:not(.desk-hide){grid-column:1/-1}
+[data-theme=dark] #supervisor-desk{background:#14232b;color:#e0f4ed}
+[data-theme=dark] .desk-grid>div,[data-theme=dark] .desk-entry{background:#213841;color:#daf4e7}
+@media(max-width:650px){.rep-line{display:none}#supervisor-desk section{padding:14px}#supervisor-desk.meeting .desk-grid{grid-template-columns:repeat(2,1fr)}.report-actions{flex-wrap:wrap}}
+.desk-track{display:grid;grid-template-columns:1fr 2fr 1fr;gap:8px;align-items:center;font-size:13px}
+.desk-track meter,.desk-plot+label input{display:block;width:100%}
+.desk-plot{position:relative;aspect-ratio:600/104}
+.desk-plot svg{position:absolute;inset:0}
+.desk-plot svg:nth-child(2){color:#8384dc!important;stroke-dasharray:6 4}
+.desk-plot i{position:absolute;inset-block:0;border-left:1px solid #97afa2}
+@media(prefers-reduced-motion:no-preference){.desk-plot svg{animation:deskReveal .36s ease-out}}
+@keyframes deskReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#supervisor-desk a{display:inline-block;color:inherit;margin-top:10px;text-decoration:underline}
+@media(max-width:540px){
+ #cx37-links{flex-wrap:wrap;gap:5px 12px;overflow:visible}
+ #cx37-links a{font-size:12px}
+ .report-actions :is(#desk-open,#huddle-open),#report-tools summary{font-size:12px;padding-inline:8px}
+ .huddle-controls{flex-wrap:wrap}
+}

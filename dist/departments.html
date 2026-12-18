@@ -1,45 +1,54 @@
 <!doctype html>
-<html lang="en" data-scope="__SCOPE__">
+<html lang="en">
 <head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
- <title>__TITLE__ · Renewal by Andersen</title>
- <link rel="stylesheet" href="/departments.css">
+ <title>Command Center · Renewal by Andersen</title>
+ <link rel="stylesheet" href="/bridge.css">
  <script type="module" src="/departments.js"></script>
 </head>
 <body>
- <header class="site-header">
-  <div class="shell header-inner">
-   <strong>Renewal by Andersen</strong>
-   <nav aria-label="Department workspaces">
-    <a href="/department-huddle" data-nav="all">Revisits Huddle</a>
-    <a href="/cancel-save" data-nav="cancel">Cancel Save</a>
-    <a href="/">Switch department</a>
-    <a href="/manager">Manager View</a>
-    <a href="/resale" data-nav="resale">Resale</a>
-    <a href="/revisits" data-nav="revisits">Revisits</a>
-   </nav>
+<header class="mast">
+ <div class="shell line">
+  <a href="/" class="home"><svg viewBox="0 0 44 44" width="37" height="37" fill="currentColor" aria-hidden="true"><path d="M22 2 42 36 33 32 22 13 11 32 2 36Z M22 20 33 40 22 34 11 40Z"/><circle cx="22" cy="21" r="19" stroke="currentColor" fill="none" stroke-dasharray="26 14"/></svg>Operations Board</a>
+  <nav><a href="/manager">Manager View</a><a href="/seasons">Ren’s Quest Hub</a></nav>
+  <div class="actions"><button id="sample" aria-pressed="false">Demo mode</button>
+  <button id="wide" aria-label="Enter fullscreen" title="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button></div>
+ </div>
+</header>
+<main class="shell">
+ <section class="banner">
+  <div class="kicker"><i></i> RBA &nbsp;/&nbsp; Department operations</div>
+  <h1>Command Center</h1>
+  <div id="period-label"></div>
+  <div class="chips"><span id="coverage"></span><span id="sync"></span></div>
+  <div class="scanner" aria-hidden="true"></div>
+ </section>
+ <aside id="sample-notice" hidden>DEMO MODE &nbsp; / &nbsp; Simulated reports only. Changes here do not affect department data.</aside>
+ <section class="line toolbar" aria-label="Reporting controls">
+  <div class="range" role="group" aria-label="Time window"><button data-days="1">Day</button><button data-days="7" aria-pressed="true">7 days</button><button data-days="30">30 days</button></div>
+  <label>Ending <input id="period-end" type="date" disabled></label>
+  <button id="cycle" aria-pressed="false">Rotate metrics</button><button id="latest">Latest report</button>
+  <div class="actions">
+   <button id="refresh"><svg viewBox="0 0 24 24"><path d="M20 11A8 8 0 1 0 19 16M20 4V11H13"/></svg>Refresh</button>
+   <button id="print" disabled><svg viewBox="0 0 24 24"><path d="M6 8V3H18V8M6 17H3V8H21V17H18M6 14H18V21H6Z"/></svg>Print / PDF</button>
   </div>
- </header>
- <main class="shell">
-  <header class="hero">
-   <div><p id="workspace-type"></p><h1>__TITLE__</h1><p id="workspace-description"></p></div>
-   <button id="sample" type="button" aria-pressed="false">Try sample data</button>
-  </header>
-  <aside id="sample-notice" class="notice" hidden>Sample data is for this demo only.</aside>
-  <section class="toolbar" aria-label="Reporting period">
-   <label for="period-end">Week ending <input id="period-end" type="date" disabled></label>
-   <span id="period-label"></span>
-   <button type="button" id="print" disabled>Print / save PDF</button>
-  </section>
-  <p id="load-status" role="status">Loading department reports…</p>
-  <section aria-labelledby="totals-title">
-   <h2 id="totals-title">Totals from reporting departments</h2><p id="coverage"></p>
-   <div id="metrics" class="metrics"></div>
-  </section>
-  <section class="panel" aria-labelledby="breakdown-title">
-   <h2 id="breakdown-title">Department breakdown</h2><div class="table-scroll"><table id="breakdown"></table></div>
-  </section>
+ </section>
+ <p id="load-status" role="status">Loading department reports…</p>
+ <section id="board" hidden>
+  <div id="brief" role="status"></div>
+  <div class="line heading"><h2>Combined performance</h2><button id="copy">Copy huddle summary</button></div>
+  <p id="copy-result" role="status"></p>
+  <textarea readonly hidden id="manual" aria-label="Huddle summary"></textarea>
+  <div id="metrics" aria-label="Combined results" role="group"></div>
+  <div class="line heading"><h2 id="focus"></h2><span id="compare"></span><button id="overlay" aria-pressed="false">Show prior trend</button></div>
+  <div id="teams"></div>
 
- </main>
+  <section class="panel">
+   <div class="line heading"><h2>Department breakdown</h2></div>
+
+   <div class="scroll"><table id="breakdown"></table></div>
+  </section>
+ </section>
+</main>
 </body>
 </html>

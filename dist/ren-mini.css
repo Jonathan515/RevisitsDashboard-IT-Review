@@ -1,0 +1,70 @@
+.ren-mini .cosmo-bot{position:relative;display:grid;place-items:center;width:72px;height:52px;box-sizing:border-box;border:2px solid #fff;border-radius:23px;background:linear-gradient(150deg,#faffff,var(--tint) 68%,color-mix(in srgb,var(--tint),#031830 30%));box-shadow:0 5px 14px #061d3255,inset 0 -5px #17304a33}
+.ren-mini .bot-face{display:flex;align-items:center;justify-content:center;gap:11px;width:53px;height:34px;border-radius:14px;background:#102637}
+.ren-mini .bot-face i{width:8px;height:12px;border-radius:8px;background:var(--tint);box-shadow:0 0 7px var(--tint)}
+.ren-mini .bot-base{background:var(--tint)}
+.ren-mini .cosmo-bot:before,.ren-mini .cosmo-bot:after{display:none}
+.ren-mini :is(.trim,.kit,.crest-pin){position:absolute;pointer-events:none}
+.ren-mini .crest-pin{width:25px;right:-6px;bottom:-8px;filter:drop-shadow(0 2px 2px #00142a77);z-index:3}
+.ren-mini .kit{left:-5px;bottom:-3px;width:17px;height:18px;background:linear-gradient(135deg,#fffabc,#f49d2f 60%,#ffefa3);clip-path:polygon(50% 0,100% 20%,88% 70%,50% 100%,12% 70%,0 20%)}
+.ren-mini[data-gear=cadet] .kit{display:none}
+.ren-mini[data-gear=blade] .kit{clip-path:polygon(55% 0,100% 0,55% 60%,76% 77%,62% 87%,42% 73%,18% 100%,0 88%,27% 63%,10% 47%,22% 38%,37% 47%);background:#bceeff}
+.ren-mini[data-gear=crown] .kit{clip-path:polygon(0 20%,27% 50%,50% 5%,73% 50%,100% 20%,90% 92%,10% 92%)}
+.ren-mini[data-eyes=visor] i:first-child{width:30px;height:5px}
+.ren-mini[data-eyes=visor] .bot-face i+i{display:none}
+.ren-mini[data-eyes=round] .bot-face i{width:10px;height:10px}
+.ren-mini[data-eyes=star] .bot-face i{width:13px;clip-path:polygon(50% 0,65% 34%,100% 50%,65% 66%,50% 100%,35% 66%,0 50%,35% 34%)}
+.ren-mini[data-eyes=smile] .bot-face i,[data-eyes=smile] .ren-head i{width:24%;height:27%;border:3px solid var(--tint,var(--accent));border-bottom:0;border-radius:60px 60px 0 0;background:transparent;box-shadow:none}
+.ren-mini[data-eyes=heart] .bot-face i,[data-eyes=heart] .ren-head i{width:24%;height:34%;clip-path:polygon(50% 100%,0 43%,0 18%,18% 0,36% 0,50% 17%,64% 0,82% 0,100% 18%,100% 43%)}
+.ren-mini[data-accessory=antenna] .trim{top:-13px;width:4px;height:12px;background:var(--tint)}
+.ren-mini[data-accessory=antenna] .trim:before{content:'';position:absolute;left:-3px;top:-3px;width:10px;height:10px;border-radius:50%;background:#ffeb8b}
+.ren-mini[data-accessory=halo] .trim{top:-14px;width:37px;height:10px;border-radius:50%;border:3px solid #ffe49b;box-shadow:0 0 9px #ffc447}
+.ren-mini[data-accessory=crest] .trim{top:-9px;width:13px;height:13px;background:#ffce50;border:2px solid #fff3ac;rotate:45deg}
+[data-accessory=ears] :is(.trim,.ren-accessory){display:block;top:-26%;width:86%;height:38%;background:linear-gradient(#fff,var(--tint,var(--accent)));clip-path:polygon(0 100%,4% 0,34% 77%,66% 77%,96% 0,100% 100%,66% 84%,34% 84%)}
+[data-accessory=ears] .ren-accessory{left:24%;top:-7%;height:14%;width:52%}
+[data-accessory=phones] :is(.trim,.ren-accessory){display:block;width:115%;height:85%;top:-10%;border-radius:30px 30px 8px 8px;border:5px solid #ffcd68;border-bottom:none}
+[data-accessory=phones] .ren-accessory{top:-1%;left:16%;width:68%;height:34%}
+[data-accessory=phones] :is(.trim,.ren-accessory):before,[data-accessory=phones] :is(.trim,.ren-accessory):after{content:'';position:absolute;bottom:0;left:-10%;width:17%;height:60%;border-radius:6px;background:linear-gradient(#fff4a3,#e78b29);box-shadow:0 2px 4px #18112288}
+[data-accessory=phones] :is(.trim,.ren-accessory):after{left:auto;right:-10%}
+.ren-mini[data-finish=gold] .cosmo-bot,[data-finish=gold] .ren-head{border-color:#ffdc77;box-shadow:0 0 0 2px #a3701e,inset 0 -5px #e9992655}
+.ren-mini[data-finish=ice] .cosmo-bot,[data-finish=ice] .ren-head{background-image:linear-gradient(125deg,transparent 35%,#ffffff55 35% 45%,transparent 45% 49%,#ffffff42 49% 60%,transparent 60%);background-color:var(--tint,#142831);border-color:#ccfaff}
+.ren-mini[data-finish=racing] .bot-face,[data-finish=racing] .ren-head{background-image:linear-gradient(110deg,transparent 8%,#ffffff65 8% 12%,transparent 12% 15%,#ffffff45 15% 19%,transparent 19%)}
+.ren-mini:before{content:'';position:absolute;inset:3px;border-radius:50%;pointer-events:none}
+.ren-mini[data-aura=orbit]:before{transform:rotate(-25deg) scaleY(.78);border:3px solid var(--tint);box-shadow:0 0 12px var(--tint)}
+.ren-mini[data-aura=spark]:before{background:radial-gradient(circle,#ffcf48 2px,transparent 3px) 0 0/22px 25px}
+.ren-mini[data-aura=prism]:before{background:conic-gradient(#fa6fdc,#64fff1,#ffcd71,#fa6fdc);filter:blur(7px)}
+.ren-mini[data-aura=nova]:before,[data-aura=nova] .ren-aura{background:repeating-conic-gradient(var(--tint,var(--accent)) 0deg 5deg,transparent 6deg 18deg);mask-image:radial-gradient(#000 32%,transparent 72%)}
+.ren-mini[data-aura=ripple]:before,[data-aura=ripple] .ren-aura{border:2px solid var(--tint,var(--accent));animation:renpulse 2s infinite}
+@keyframes renpulse{from{scale:.8}to{scale:1.22;opacity:0}}
+.ren-mini[data-sky=Solar]{--sky:#ffbd48}.ren-mini[data-sky=Tidal]{--sky:#5fccff}.ren-mini[data-sky=Nebula]{--sky:#b594ff}.ren-mini[data-sky=Jade]{--sky:#2ef8ac}
+.ren-mini[data-sky]:not([data-sky=""]) .cosmo-bot{filter:drop-shadow(0 0 8px var(--sky))}
+@media(prefers-reduced-motion:reduce){.ren-mini:before,[data-aura] .ren-aura{animation:none!important}}
+.drop-wear{position:absolute;pointer-events:none;z-index:8;filter:drop-shadow(0 2px 3px #05092177)}
+.ren-treasure{display:block;aspect-ratio:1;background-size:400% 500%;background-repeat:no-repeat;pointer-events:none}
+.drop-wear .ren-treasure,.ren-character .drop-wear .ren-treasure{position:relative;width:100%}
+.ren-stage:has(.drop-hat) .ren-character{scale:.86;translate:0 6px}
+.ren-stage:has(.drop-hat) .ren-gear{translate:0 8px}
+.ren-character .drop-hat,.ren-mini .cosmo-bot .drop-hat{width:var(--brim);left:var(--center);bottom:calc(100% - var(--seat));transform-origin:50% 100%;transform:translateX(-50%) scaleY(var(--height));filter:drop-shadow(0 3px 1px #09132588)}
+.ren-character .drop-pet{width:36%;left:89%;bottom:38%;transform-origin:center bottom}
+:is([data-gear=blade],[data-gear=crown]) .ren-stage .drop-pet{left:91%;bottom:8%}
+.ren-character .drop-charm{width:32%;left:2%;top:52%;rotate:8deg}
+.ren-character .pendant{width:21%;left:39.5%;top:49%;rotate:0deg}
+.ren-character:has(.pendant) .ren-body i{visibility:hidden}
+.ren-character .pendant:before{content:'';position:absolute;width:108%;left:-4%;top:-34%;height:70%;border:2px solid #ffe094;border-top:0;border-radius:0 0 50% 50%;box-shadow:0 1px #4d331d}
+.ren-character .shield{width:41%;left:-3%;top:49%}
+.ren-character .blade{width:52%;top:29%;left:-15%;rotate:90deg}
+.ren-character .scope{width:40%;left:-6%;top:46%;rotate:-63deg}
+.ren-character .quiver{rotate:-30deg;top:45%;width:38%;left:-4%}
+.ren-character .glove{rotate:4deg;top:54%}
+.ren-character .lamp{top:61%;left:0;rotate:0deg}
+.ren-character .lamp:before{content:'';position:absolute;left:34%;top:-12%;width:26%;height:20%;border:2px solid #ecca85;border-radius:50%}
+.ren-stage:has(.drop-charm:not(.pendant)) .ren-shield,.ren-stage:has(.drop-hat) :is(.ren-crown,.ren-accessory),.ren-mini:has(.drop-hat) .trim,.ren-mini:has(.drop-charm) .kit{display:none!important}
+.ren-mini .cosmo-bot .drop-hat{width:var(--mini);bottom:72%;transform:translateX(-50%) scaleY(.55)}
+.ren-mini .cosmo-bot .drop-pet{width:42%;top:14%;right:-30%}
+.ren-mini .cosmo-bot .drop-charm{width:35%;left:-9%;bottom:-10%;rotate:-9deg}
+.ren-mini .cosmo-bot .pendant{left:34%;width:30%;bottom:-20%;rotate:0deg}
+@media(prefers-reduced-motion:no-preference){.drop-pet{animation:pet-hover 2.6s ease-in-out infinite alternate}}
+@keyframes pet-hover{to{translate:0 -8%;rotate:3deg}}
+.ren-stage:has(.drop-pet) .ren-blade{right:19%;top:18%;height:48%;transform:rotate(16deg)}
+.ren-stage:has(.drop-charm.blade) .ren-blade{display:none}
+.ren-stage:has(.drop-charm.blade) .drop-pet{bottom:38%;left:89%}
+.ren-mini .cosmo-bot .blade{rotate:90deg}

@@ -83,9 +83,6 @@ button:hover { border-color:var(--accent); }
 .season-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;margin-top:14px; }
 .season-panel { border:1px solid var(--line);border-radius:17px;background:var(--surface);padding:clamp(16px,3vw,24px); }
 .season-panel h2 { margin:0;font-size:1.2rem; }
-.season-progress strong { display:block;margin:8px 0;color:var(--accent);font-size:clamp(1.5rem,4vw,2.35rem);font-variant-numeric:tabular-nums; }
-.season-progress progress { display:block;width:100%;height:13px;accent-color:#78dcb3; }
-.season-progress p { margin:7px 0 0;color:var(--muted); }
 .mission-heading { display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px; }
 #season-mission-count { color:var(--muted);font-size:.875rem; }
 #season-tasks { list-style:none;margin:8px 0;padding:0; }
@@ -126,26 +123,6 @@ body {
 .season-cleared .ren-character { animation:win .55s ease-out,ren-breathe 3.8s .55s ease-in-out infinite; }
 .season-badges { margin-bottom:14px;padding-block:12px; }
 #season-badge-count { color:var(--accent);font-size:.875rem;font-weight:650; }
-#season-badge-list { display:flex;gap:8px;overflow-x:auto;margin:8px 0 0;padding:0 0 5px;list-style:none; }
-#season-badge-list li {
-  display:grid;justify-items:center;gap:3px;padding:6px 8px;min-width:114px;flex:none;background:#102027;
-  border:1px solid var(--line);border-radius:10px;text-align:center;
-}
-#season-badge-list li[data-badge=current] { border-color:#90b9a4;background:#203e39; }
-#season-badge-list li > span:last-child { color:var(--muted);font-size:.85rem; }
-.season-emblem {
-  display:grid;place-items:center;width:40px;height:40px;color:#10191e;
-  background:linear-gradient(150deg,hsl(var(--badge-hue) 87% 86%),hsl(var(--badge-hue) 57% 54%));
-  clip-path:polygon(50% 0,93% 20%,93% 68%,50% 100%,7% 68%,7% 20%);
-  font:750 1.2rem/1 system-ui,sans-serif;
-}
-.season-emblem[data-shape=shield] { clip-path:polygon(7% 8%,93% 8%,93% 64%,50% 100%,7% 64%); }
-.season-emblem[data-shape=diamond] { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
-.season-emblem[data-shape=kite] { clip-path:polygon(50% 0,94% 30%,70% 82%,50% 100%,30% 82%,6% 30%); }
-.season-emblem[data-shape=compass] { clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%); }
-.season-emblem[data-shape=peak] { clip-path:polygon(50% 0,95% 39%,95% 84%,50% 100%,5% 84%,5% 39%); }
-#season-badge-list li[data-badge=locked] { border-style:dashed; }
-[data-badge=locked] .season-emblem { background:#304049;color:#e2ebec; }
 @media(prefers-reduced-motion:reduce) { .ren-character,.season-cleared .ren-character { animation:none; } }
 
 .bonus-missions { margin-top:14px; }
@@ -160,3 +137,454 @@ body {
 #bonus-review textarea { display:block;width:min(100%,32rem);min-height:70px;margin:5px 0 10px;font:inherit; }
 #bonus-review a { color:var(--accent);display:inline-block;margin-bottom:8px; }
 #bonus-review form button { margin:2px 8px 2px 0; }
+:root{--canvas:#09121e;--surface:#121f30;--line:#2a3d50;--muted:#adbed0}
+body{background:radial-gradient(ellipse at 79% 0,#173444,transparent 51%),var(--canvas)}
+main{padding-top:24px}
+.season-heading h1{font-size:clamp(2rem,4vw,2.55rem)}
+.season-controls{margin-top:12px}
+.season-switch,button,select{background:#182a3d}
+.season-switch button{font-size:.9rem}
+#season-content{margin-top:14px;--wash:color-mix(in srgb,var(--accent) 14%,transparent)}
+#season-content .season-hero{
+ padding:18px clamp(16px,3vw,32px);border-radius:20px;
+ background:radial-gradient(ellipse at 77% 80%,var(--wash),transparent 55%),linear-gradient(110deg,#101f31,#162b42);
+ border-color:color-mix(in srgb,var(--accent) 25%,#1e3044);
+}
+.season-hero:before{background:linear-gradient(90deg,#ffffff12 1px,transparent 1px) 0 0/36px 36px,linear-gradient(#ffffff12 1px,transparent 1px) 0 0/36px 36px;opacity:1}
+#season-content .ren-stage{--suit:var(--accent);--edge:color-mix(in srgb,var(--accent) 56%,#12263b);--plate:color-mix(in srgb,var(--accent),white);background:radial-gradient(ellipse,var(--wash),transparent 70%)}
+.ren-stage:before,.ren-stage:after{content:"";position:absolute;z-index:-1;inset:4% 12%;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);box-shadow:0 0 0 15px #ffffff04,0 0 0 16px var(--wash)}
+.ren-stage:after{inset:0 8%;border:3px dashed var(--accent);opacity:.32;box-shadow:none;animation:orbit 90s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.ren-platform{box-shadow:0 4px 0 #08151e,0 0 25px var(--wash);border-color:var(--accent)}
+.ren-head i,.ren-body i{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.identity,.xp-line,#badge-tools,#swatches,#wardrobe{display:flex;align-items:center;gap:12px}
+#worn{flex:none;width:66px}
+#ren-rank{font-size:clamp(1.6rem,4vw,2.4rem);margin:3px 0}
+#season-mode{color:var(--accent)}
+.xp-line,#badge-tools{justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+#season-next,#season-days,#badge-tools,#saved{color:var(--muted);font-size:.875rem}
+#season-days,#ren-unlock{margin:5px 0;font-size:.9rem}
+#season-meter{width:100%;display:block;height:10px;margin:7px 0;accent-color:var(--accent);border:0;border-radius:8px;overflow:hidden;background:#324357}
+#season-meter::-webkit-progress-bar{background:#324357}
+#season-meter::-webkit-progress-value{background:var(--accent)}
+#customize,#bonus-generate:enabled,#bonus-upload button{background:var(--accent);color:#0c1e2a;border:0}
+#customize{margin-top:6px;min-height:38px;padding:7px 17px;font-size:.9rem}
+#wardrobe,#breakdown{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}
+#wardrobe{flex-wrap:wrap;justify-content:space-between}
+#swatches{margin-top:5px}
+#swatches button{width:38px;min-height:38px;border-radius:50%;background:var(--swatch);border:4px solid #172537}
+#swatches button[aria-pressed=true]{box-shadow:0 0 0 2px white}
+#saved{width:100%}
+#breakdown h2{margin:0;font-size:1rem}
+#breakdown dl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+#breakdown dt{grid-row:1;font-size:.875rem;color:var(--muted)}
+#breakdown dd{margin:0;font-weight:700;color:var(--accent)}
+.season-badges{margin:14px 0;padding:16px 20px}
+#season-badge-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;padding:0;gap:9px;margin:12px 0 0}
+#season-badge-list button{width:100%;display:grid;justify-items:center;gap:2px;padding:8px 2px;font-size:.9rem;background:#0c1725;transition:transform .18s}
+#season-badge-list button:hover{transform:translateY(-3px)}
+#season-badge-list small{color:var(--muted);font-size:.82rem}
+#season-badge-list [aria-pressed=true]{background:var(--wash);border-color:var(--accent)}
+#season-badge-list [aria-pressed=true] small{color:var(--accent)}
+#season-badge-list [aria-pressed=true] svg,#worn svg{filter:drop-shadow(0 4px 8px #0006);animation:equip .4s ease-out}
+@keyframes equip{50%{transform:scale(1.12) rotate(-6deg)}}
+#season-badge-list [data-locked]{border-style:dashed;color:var(--muted)}
+#season-badge-list [data-locked] svg{opacity:.8}
+#auto-pin{min-height:36px;font-size:.875rem}
+.season-layout{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.bonus-missions{margin:0;overflow-wrap:anywhere;background:linear-gradient(120deg,#242842,#121f30)}
+#bonus-heading:before{content:"✦";color:#ffd37c;margin-right:8px}
+.bonus-missions label{display:block;margin:14px 0 6px}
+.bonus-missions :is(button,select,input){max-width:100%;margin-bottom:6px}
+.bonus-missions button:disabled{opacity:.6;cursor:default}
+#season-tasks a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--accent)}
+#season-tasks a:hover{color:var(--accent)}
+.mission-node{width:31px;height:31px;border-radius:9px;background:var(--wash)}
+[data-state=complete] .mission-node{background:var(--accent)}
+@media(max-width:820px){
+ .season-layout{grid-template-columns:1fr}
+ #season-badge-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .ren-stage{grid-row:1;zoom:.73}
+ .season-badges{padding:13px}
+ #season-badge-list button{font-size:.82rem}
+ #season-badge-list svg{width:55px}
+ .season-heading p{display:none}
+ .season-switch button{padding:6px}
+}
+@media(max-width:370px){#season-badge-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#season-content *,#season-content *:after{animation:none!important;transition:none!important}#season-badge-list button:hover{transform:none}}
+.ren-shield svg{position:absolute;top:10%;left:4%;width:92%}
+
+/* Ren’s Quest Hub workshop and mission board */
+#season-content .season-hero {
+  border-color:color-mix(in srgb,var(--accent) 42%,#26354a);
+  background:radial-gradient(ellipse at 80% 36%,var(--wash),transparent 44%),linear-gradient(152deg,#253b53,#101c30 66%);
+  box-shadow:inset 0 1px #ffffff26,0 6px 0 #060d17,0 15px 38px #0004;
+}
+#season-content .ren-stage {
+  background:radial-gradient(ellipse at 50% 60%,var(--wash),transparent 64%);
+}
+.ren-platform { height:31px;background:linear-gradient(#344760,#101c30); }
+.ren-head i,.ren-head i+i {
+  transform:translate(var(--gaze-x,0px),var(--gaze-y,0px));
+  transition:transform 110ms ease-out;
+}
+#wardrobe:not([hidden]) {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:14px;
+  padding:16px;border:1px solid #537185;border-radius:15px;
+  background:#0c1725aa;box-shadow:inset 0 3px 10px #0004;
+}
+#wardrobe h2 { margin:0; }
+#wardrobe strong { display:block;margin-bottom:8px; }
+#wardrobe #reset-style { justify-self:start; }
+#suit { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px; }
+#suit button { text-align:left;min-height:59px; }
+#suit small,.mission-reward small { display:block;font-size:.72rem;margin-top:3px; }
+#suit button[aria-pressed=true] {
+  border-color:var(--accent);background:color-mix(in srgb,var(--accent) 17%,#122139);
+}
+#suit button:disabled { color:#adbed0;background:#101927;cursor:default; }
+#swatches { flex-wrap:wrap; }
+#wardrobe #swatches button { width:44px;height:44px; }
+
+.season-panel.bonus-missions {
+  padding:0;border-color:#94734e;border-radius:20px;overflow:hidden;
+  background:linear-gradient(#26354a,#162134 70%);
+  box-shadow:inset 0 1px #fff2,0 5px 0 #080e18,0 12px 30px #0005;
+}
+.bonus-banner {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:18px;background:linear-gradient(130deg,#513253,#29274f);
+  border-bottom:2px solid #987451;box-shadow:inset 0 1px #fff3;
+}
+.bonus-banner h2 { margin:0;font-size:clamp(1.25rem,3vw,1.65rem); }
+.bonus-banner p { margin:5px 0 0;color:#e8dcef;font-size:.82rem; }
+.mission-reward {
+  padding:8px 12px;border:1px solid #ffe5a1;border-radius:10px;
+  background:linear-gradient(#ffebac,#efae49);color:#382009;font-weight:900;
+  text-align:center;box-shadow:0 3px #8b531f;
+}
+.mission-brief,#bonus-task,#bonus-upload,#bonus-review { margin:14px;padding:12px; }
+.mission-brief { border-radius:13px;background:#111b2c;box-shadow:inset 0 2px 5px #070e1970; }
+.mission-brief label { margin-top:0; }
+.mission-brief select,.mission-brief button { width:100%; }
+#bonus-task,#bonus-upload,#bonus-review { border:1px solid #5b687c;border-radius:12px;background:#121e30; }
+#bonus-task h3 { margin:0;color:#ffe2a0; }
+#bonus-task p:empty,#bonus-status:empty { display:none; }
+#bonus-status:not(:empty) { margin:14px;padding:10px 12px;border-left:3px solid #edba6d;background:#111b2c;color:#f8e6bf; }
+#bonus-evidence { padding:10px;background:#e4b46817;border-radius:8px;color:#ffe2a0; }
+#bonus-generate:enabled,#bonus-upload button:enabled {
+  background:linear-gradient(#ffe5a3,#edac46);color:#362009;
+  border:1px solid #ffe7af;box-shadow:0 4px #935518;
+}
+#customize { box-shadow:inset 0 1px #fff9,0 4px color-mix(in srgb,var(--accent) 55%,#142839); }
+:is(#wardrobe,.bonus-missions,.season-badges,.ren-profile) button:enabled {
+  transition:transform 100ms ease,filter 150ms ease,box-shadow 100ms ease;
+}
+:is(#wardrobe,.bonus-missions,.season-badges,.ren-profile) button:enabled:hover { filter:brightness(1.12); }
+:is(#wardrobe,.bonus-missions,.season-badges,.ren-profile) button:enabled:active {
+  transform:translateY(3px);box-shadow:inset 0 1px #fff3;
+}
+#bonus-task:not([hidden]) { animation:mission-reveal 260ms ease-out; }
+@keyframes mission-reveal { from { opacity:0;transform:translateY(7px); } }
+@media (prefers-reduced-motion:reduce) {
+  #bonus-task:not([hidden]),.ren-stage::after,.ren-character { animation:none; }
+  .ren-head i,.ren-head i+i,:is(#wardrobe,.bonus-missions,.season-badges,.ren-profile) button { transition:none; }
+}
+
+.cosmetic-picker > div { display:flex;flex-wrap:wrap;gap:8px; }
+.cosmetic-picker button { min-height:54px;min-width:104px;text-align:left; }
+.cosmetic-picker button small { display:block;margin-top:3px;font-size:.72rem; }
+.cosmetic-picker button[aria-pressed=true] {
+  border-color:var(--accent);background:color-mix(in srgb,var(--accent) 17%,#122139);
+}
+.cosmetic-picker button:disabled { background:#101927;color:#adbed0;cursor:default; }
+[data-eyes=round] .ren-head i { width:16%;height:auto;aspect-ratio:1; }
+[data-eyes=visor] .ren-head i { width:44%;height:14%; }
+[data-eyes=visor] .ren-head i+i { display:none; }
+[data-eyes=star] .ren-head i { width:23%;height:34%;clip-path:polygon(50% 0,65% 34%,100% 50%,65% 66%,50% 100%,35% 66%,0 50%,35% 34%); }
+.ren-accessory { display:none;z-index:4;pointer-events:none; }
+[data-accessory=antenna] .ren-accessory {
+  display:block;left:49%;top:-9%;width:4%;height:15%;border-radius:10px;background:var(--edge);
+}
+[data-accessory=antenna] .ren-accessory::before {
+  content:"";position:absolute;top:-2px;left:50%;translate:-50%;width:12px;height:12px;border-radius:50%;
+  background:var(--plate);box-shadow:0 0 13px var(--suit);
+}
+[data-accessory=halo] .ren-accessory {
+  display:block;left:30%;top:-11%;width:40%;height:10%;border:3px solid #ffe9a3;border-radius:50%;
+  box-shadow:0 0 14px #ffd669;
+}
+[data-accessory=crest] .ren-accessory {
+  display:block;left:39%;top:-9%;width:22%;height:23%;
+  background:linear-gradient(130deg,#fff7bf,#e29030 65%,#ffd66b);
+  clip-path:polygon(50% 0,93% 54%,50% 100%,7% 54%);
+}
+
+/* Workshop hangar */
+body { isolation:isolate; background:radial-gradient(ellipse at 75% 12%,#183959,transparent 48%),linear-gradient(120deg,#080f20,#0b1928);min-height:100vh }
+#season-content .season-hero {
+ background:radial-gradient(ellipse at 79% 35%,var(--wash),transparent 47%),linear-gradient(112deg,#122033 35%,#132943c9 82%,#182245a6);
+ overflow:hidden;
+}
+#season-content .season-hero:before {
+ background:radial-gradient(circle,#c1edff88 1px,transparent 1.5px) 0 0/71px 83px,radial-gradient(circle,#fdf2d888 1px,transparent 1.5px) 0 0/113px 61px;
+ mask-image:linear-gradient(90deg,transparent 29%,black);
+}
+.ren-profile,.ren-stage,#wardrobe,#breakdown{position:relative}
+#season-content .ren-platform {
+ background:radial-gradient(ellipse,#152e40 40%,var(--accent) 47%,#172837 52%,#48657d 62%,#152539 67%);
+ box-shadow:0 6px #061328,0 8px var(--accent),0 14px 30px var(--wash)
+}
+.ren-aura {position:absolute;inset:3% 10%;border-radius:50%;pointer-events:none}
+[data-aura=spark] .ren-aura {
+ background:radial-gradient(closest-side,#fff,var(--accent) 40%,transparent) 3% 26%/8px 8px,
+ radial-gradient(closest-side,#fff,var(--accent),transparent) 90% 13%/11px 11px,
+ radial-gradient(closest-side,#fff,var(--accent),transparent) 100% 70%/7px 7px,
+ radial-gradient(closest-side,#fff,var(--accent),transparent) 10% 77%/10px 10px;
+ background-repeat:no-repeat;animation:glimmer 1.8s ease-in-out alternate infinite;
+}
+@keyframes glimmer{to{translate:0 -10px;opacity:.48}}
+[data-aura=orbit] .ren-aura {border:2px solid var(--accent);box-shadow:0 0 16px var(--accent);transform:rotate(-28deg) scaleY(.42)}
+[data-aura=prism] .ren-aura {background:conic-gradient(#fc88de,#64fff1,#ffcd71,#fc88de);filter:blur(18px);opacity:.6;animation:orbit 7s linear infinite}
+#season-meter { height:14px;border-radius:8px;overflow:hidden }
+#season-meter::-webkit-progress-value{background:repeating-linear-gradient(115deg,#fff2 0 7px,transparent 7px 14px),linear-gradient(90deg,var(--accent),#fff3ae)}
+#workshop-tabs,#badge-pages {display:flex;flex-wrap:wrap;gap:6px}
+#workshop-tabs button,#badge-pages button {min-height:38px;padding:6px 13px;font-size:.86rem;border-radius:10px}
+#workshop-tabs [aria-pressed=true],#badge-pages [aria-pressed=true] {background:var(--accent);color:#092236;box-shadow:0 3px var(--edge,#305965)}
+#badge-pages {margin-top:12px}
+#wardrobe .cosmetic-picker>div,#wardrobe #suit {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(122px,100%),1fr));gap:10px}
+#wardrobe :is(.cosmetic-picker,#suit) button {box-shadow:0 3px #030c19,inset 0 1px #ffffff12;min-height:68px}
+#wardrobe .sealed {background:repeating-linear-gradient(135deg,#101b2b 0 9px,#142033 9px 18px);border-style:dashed}
+#wardrobe #swatches button {background:linear-gradient(150deg,#fff8,transparent 45%,#0003),var(--swatch)}
+#swatches [aria-pressed=true]:after {content:'✓';color:#0a1830;font-weight:900}
+#season-badge-list {grid-template-columns:repeat(5,minmax(0,1fr))}
+#season-badge-list button {background:linear-gradient(#20374c,#0b1727);box-shadow:inset 0 2px #ffffff0d,0 4px #071321;border-radius:14px}
+#season-badge-list [aria-pressed=true]{background:radial-gradient(ellipse at top,var(--wash),#0b1727);box-shadow:inset 0 -3px var(--accent),0 0 20px var(--wash)}
+#season-badge-list [data-locked]{background:#0b1727}
+#season-tasks li {margin:9px 0;padding:10px;border-radius:12px;background:#0b1727;border:1px solid #233951}
+#season-tasks li[data-state=complete] {background:var(--wash)}
+#season-tasks [data-state=ready]:hover{border-color:var(--accent)}
+#season-tasks .season-state {font-weight:750}
+#season-dashboard {display:inline-block;padding:10px 14px;border-radius:10px;background:var(--wash);text-decoration:none}
+@media(max-width:650px){
+ #season-badge-list {display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 0 9px}
+ #season-badge-list li {flex:0 0 108px;scroll-snap-align:start}
+ #season-content .season-hero:before{mask-image:linear-gradient(black,transparent 48%)}
+ #season-tasks li{grid-template-columns:30px minmax(0,1fr)}
+ #season-tasks .season-state{grid-column:2}
+}
+
+#season-gain { margin:6px 0;color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums }
+#season-tasks li {
+  box-shadow:inset 0 1px #ffffff1c,0 3px #080f20;
+  background:linear-gradient(145deg,#20364a,#0b1727 68%);
+}
+#season-tasks li[data-state=ready]:active { transform:translateY(2px);box-shadow:0 1px #080f20 }
+#season-tasks li[data-state=complete] { border-color:color-mix(in srgb,var(--accent) 40%,#233951) }
+
+/* The sky sits behind the whole quest board. Move the layers independently. */
+.quest-sky { position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1 }
+.quest-sky svg { position:absolute;inset:-12% -24%;width:148%;height:124% }
+.sky-wave { opacity:.68;transform-origin:center }
+.sky-far { opacity:.65 }
+.quest-sky::before,.quest-sky::after {
+ content:"";position:absolute;inset:0 0 -174px -40px;
+ background:radial-gradient(circle at 23px 41px,#a0faff 1px,transparent 1.6px) 0 0/193px 174px,
+ radial-gradient(circle at 92px 117px,#fff 1px,transparent 1.4px) 0 0/283px 174px;
+ opacity:.55
+}
+.quest-sky::after { inset:-20px -40px -328px 0;background:radial-gradient(circle at 47px 66px,#ffecad 1px,#ffc54944 2px,transparent 5px) 0 0/317px 174px }
+@media (prefers-reduced-motion:no-preference) {
+ .sky-wave { animation:sky-tide 12s ease-in-out infinite alternate }
+ .sky-far { animation:sky-tide 17s -7s ease-in-out infinite alternate-reverse }
+ .quest-sky::before { animation:sky-rise 28s linear infinite }
+ .quest-sky::after { animation:sky-rise 19s linear infinite,sky-shine 4s ease-in-out infinite alternate }
+}
+@keyframes sky-tide {
+ from { transform:translate(-12%, -4%) rotate(-5deg) scaleY(.9) }
+ to { transform:translate(12%, 4%) rotate(5deg) scaleY(1.14) }
+}
+@keyframes sky-rise { to { transform:translateY(-174px) } }
+@keyframes sky-shine { from { opacity:.22 } to { opacity:.85 } }
+#quest-vault{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(115deg,#172849,#112638 62%,#1a3643);border:1px solid #7bc0ec4f}
+#quest-vault small{display:block;color:#adc5d8;margin:4px 0;font-size:12px}
+#quest-vault button{padding:9px 12px;background:#0d1b30;color:#c4e4f1;border:1px solid #59859468;border-radius:11px;font-weight:650;cursor:pointer}
+#quest-vault button:disabled{opacity:.6;cursor:default}
+#quest-vault button[aria-pressed=true],#quest-vault button:enabled:hover{background:#87f2d3;color:#102533}
+.vault-controls,.vault-pins,.collection:not([hidden]){display:flex;gap:6px;flex-wrap:wrap}
+.collection,.collection small{width:100%}
+.vault-totals{font-variant-numeric:tabular-nums;color:#92f4db;font-size:14px}
+.vault-pins svg{width:32px;height:32px;margin-top:6px}
+body[data-tier="1"]{--shift:35deg}
+body[data-tier="2"]{--shift:80deg}
+body[data-tier="3"]{--shift:160deg}
+body[data-prize="Jade"]{--shift:-30deg}
+body[data-prize="Tidal"]{--shift:30deg}
+body[data-prize="Solar"]{--shift:185deg}
+body[data-prize="Nebula"]{--shift:95deg}
+body:not([data-tier="0"]) .ren-stage{filter:drop-shadow(0 0 14px var(--wash))}
+body:is([data-tier="2"],[data-tier="3"]) .ren-aura{box-shadow:0 0 32px var(--accent),inset 0 0 26px var(--wash)}
+.quest-sky{filter:hue-rotate(var(--shift,0deg))}
+
+/* Quest league and fitting room */
+.ren-actions,.league-top,#periods,.fitting{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ren-actions{margin-top:15px}
+.ren-actions #customize,#ranking,#shuffle{margin:0;min-height:44px;font-weight:800;padding:9px 15px;border-radius:13px;font-size:.92rem;border:1px solid #fff6;box-shadow:0 4px #216f68,inset 0 2px #ffffff52,0 8px 17px #040d2170}
+#ranking,#shuffle{color:#482917;background:linear-gradient(#fff3ac,#ffd166 52%,#ffb740);box-shadow:0 4px #a76025,inset 0 2px #fff9,0 8px 17px #040d2170}
+#ranking:before{content:'♛';font-size:1.1rem;margin-right:6px}
+#league-summary{font-size:.88rem;font-weight:650;margin-top:15px;color:#d4dfed}
+#league{color:#f5fbff;width:min(485px,95vw);max-height:88dvh;padding:clamp(15px,4vw,25px);background:radial-gradient(ellipse at top left,#30476b,transparent 60%),#0e1b2d;border:1px solid #7894b0;border-radius:24px;box-shadow:0 8px #081426,0 25px 60px #01081699}
+#league::backdrop{background:#020c1bba;backdrop-filter:blur(7px)}
+body:has(#league[open]){overflow:hidden}
+.league-top{justify-content:space-between}
+#league h2{margin:2px 0;font-size:clamp(1.25rem,5vw,1.6rem);letter-spacing:-.04em}
+#league small,#league-info{font-size:.875rem;color:#c0d2e7}
+#league-dept{color:#ffda83!important;font-weight:750}
+#periods{margin:18px 0 10px;background:#091728;padding:4px;border-radius:14px;gap:4px}
+#periods button{flex:1;background:transparent;border:none;font-weight:700}
+#periods button[aria-pressed=true]{background:linear-gradient(#abffdc,#60d6bf);color:#0b2b33}
+#standings{padding:0;list-style:none}
+#standings li{display:grid;grid-template-columns:34px 38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 12px;margin:8px 0;background:linear-gradient(125deg,#253955,#172842);border:1px solid #39506c;border-radius:14px;box-shadow:0 3px #050f1c;font-size:.94rem}
+#standings li[data-place="1"]{background:linear-gradient(120deg,#634124,#2b2631);color:#ffe397;border-color:#fbc765}
+#standings li[data-place="2"]{border-color:#c2d9f7}
+#standings li[data-place="3"]{border-color:#c28457}
+#standings li[data-mine=true]{box-shadow:0 0 0 2px #6ef4ce,inset 0 0 22px #67edb625}
+#standings small{display:block}
+#standings li.empty{display:flex;flex-direction:column;text-align:center;padding:24px 12px}
+#standings .empty strong{font-size:1.25rem;color:#ffda83}
+#wardrobe .fitting{width:100%;background:linear-gradient(110deg,var(--wash),#081729);border-radius:16px;padding:10px 15px;border:1px solid #ffffff22;font-size:.87rem}
+#loadout{display:block;color:var(--accent);font-size:1rem}
+#mini-ren{display:grid;place-items:center;position:relative;width:95px;height:82px}
+#shuffle{margin-left:auto}
+#wardrobe #workshop-tabs{display:flex;gap:7px;flex-wrap:wrap;width:100%}
+#wardrobe #swatches{gap:13px;padding:6px}
+#wardrobe .cosmetic-picker button[aria-pressed=true],#wardrobe #suit button[aria-pressed=true]{box-shadow:0 3px var(--accent),inset 0 0 24px var(--wash)}
+#season-content .season-hero{border-color:color-mix(in srgb,var(--accent) 45%,#2d4262);box-shadow:inset 0 2px #fff2,0 5px #060f1f,0 20px 54px #020b1733}
+@media(min-width:800px){#season-content .ren-stage{scale:1.08}}
+@media(max-width:500px){.ren-actions{gap:7px}.ren-actions #customize,#ranking{padding:8px;font-size:.86rem;flex:1}#ranking:before{display:none}#standings li{grid-template-columns:25px 30px minmax(0,1fr) auto;font-size:.84rem;padding:9px 6px;gap:6px}#wardrobe .fitting{padding:6px;gap:5px}#mini-ren{width:80px;scale:.86}#shuffle{padding:6px}#loadout{font-size:.83rem}}
+@media(prefers-reduced-motion:no-preference){
+ #standings li,#league[open]{animation:league-in .32s var(--delay,0s) backwards}
+ @keyframes league-in{from{opacity:0;transform:translateY(10px) scale(.97)}}
+ #season-content button:enabled:active,#league button:active{transform:translateY(3px) scale(.98);box-shadow:none}
+ #mini-ren .cosmo-bot{animation:league-in .24s}
+}
+.ren-stage{cursor:pointer;border-radius:25px}
+.ren-stage:focus-visible{outline:3px solid var(--accent)}
+.ren-glint{position:absolute;left:48%;top:48%;width:14px;height:16px;background:var(--accent);clip-path:polygon(50% 0,64% 37%,100% 50%,64% 63%,50% 100%,36% 63%,0 50%,36% 37%);pointer-events:none;opacity:0;z-index:8}
+.ren-glint:nth-child(odd){background:#ffe08a}
+.ren-hello{position:absolute;bottom:2%;left:50%;translate:-50% 0;background:#f6ffff;color:#112c39;padding:6px 14px;border-radius:16px;white-space:nowrap;font-weight:750;box-shadow:0 4px 0 #518980;z-index:9;pointer-events:none}
+#undo-ren{margin-left:auto}
+#undo-ren:not([hidden])+#shuffle{margin-left:0}
+#daily-box,#daily-reveal{color:#f7faff;border:1px solid #6982be88;background:radial-gradient(ellipse at 13% 30%,#453381,transparent 40%),linear-gradient(120deg,#15264a,#101831);box-shadow:inset 0 2px #ffffff15,0 5px #070f20,0 13px 32px #03082038;border-radius:22px}
+#daily-box{display:grid;grid-template-columns:90px 1fr auto auto;align-items:center;gap:6px 16px;padding:12px 22px 14px;margin:0 0 20px}
+.box-art{grid-row:span 2;filter:drop-shadow(0 0 13px #88aeff88);background:repeating-conic-gradient(#ffffff12 0 10deg,transparent 10deg 25deg);border-radius:50%}
+.box-art svg{width:100%;display:block}
+.drop-info{color:#ccdaef;font-size:.875rem}
+.drop-info strong{font-size:1.35rem;color:white;display:block;margin-bottom:3px}
+.drop-odds{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:.82rem;grid-column:2/-1;margin-top:4px}
+:is(#daily-box,#daily-reveal) button{border-radius:13px;background:#1d3150;color:white;padding:12px 16px;border:1px solid #708bb5aa;font:inherit;font-weight:700;cursor:pointer;min-height:44px;transition:transform .15s}
+:is(#daily-box,#daily-reveal) button.gold-action{color:#392206;background:linear-gradient(#fff6ad,#ffbf3c 72%,#ffa927);box-shadow:inset 0 2px #ffffffe6,0 4px #a25013,0 5px 18px #ff9c2250;border-color:#ffdb72}
+:is(#daily-box,#daily-reveal) button:enabled:hover{transform:translateY(-2px);filter:brightness(1.1)}
+:is(#daily-box,#daily-reveal) button:enabled:active{transform:translateY(2px) scale(.97)}
+#daily-reveal{width:min(660px,94vw);max-height:88dvh;box-sizing:border-box;padding:32px 0 28px;text-align:center;overflow:auto;background:radial-gradient(ellipse at 50% 25%,#303573,#101934 70%)}
+#daily-reveal::backdrop{background:#04091bcb;backdrop-filter:blur(7px)}
+#daily-reveal h2{font-size:1.55rem;margin:8px 46px;color:white}
+#daily-reveal p{margin:12px 42px;color:#d4e1ff;font-size:.95rem}
+#daily-reveal .drop-close{position:absolute;right:6px;top:6px;background:none;border:none;font-size:24px;padding:4px 14px;z-index:5}
+.drop-window{overflow:hidden;position:relative;margin:25px 0;background:#070e21;padding:20px 0;border-block:1px solid #ffda84}
+.drop-window:before,.drop-window:after{content:'';position:absolute;left:50%;translate:-50%;width:26px;height:19px;clip-path:polygon(0 0,100% 0,50% 100%);background:#ffdf79;top:0;z-index:2}
+.drop-window:after{top:auto;bottom:0;rotate:180deg}
+.drop-track{display:flex;position:relative;left:50%;width:max-content}
+.loot-tile{display:grid;justify-items:center;align-content:center;gap:5px;color:white;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--rar) 38%,transparent),transparent 72%),#101e38;border:1px solid color-mix(in srgb,var(--rar) 65%,#131633);border-bottom:4px solid var(--rar);border-radius:14px;box-sizing:border-box}
+.drop-track .loot-tile{width:124px;height:154px;margin:0 4px;font-size:.875rem}
+.loot-tile .ren-treasure{width:82px;filter:drop-shadow(0 4px 3px #04052399) drop-shadow(0 0 8px color-mix(in srgb,var(--rar) 33%,transparent))}
+.drop-win .loot-tile .ren-treasure{width:172px}
+.drop-gallery .loot-tile{gap:3px}
+.drop-gallery .loot-tile strong{line-height:1.15}
+.drop-gallery button:disabled:after{content:'';position:absolute;top:7px;right:7px;width:10px;height:8px;background:#c8d9f6;border-radius:2px}
+.drop-gallery button:disabled:before{content:'';position:absolute;top:2px;right:8px;width:4px;height:6px;border:2px solid #c8d9f6;border-radius:6px;z-index:1}
+.loot-tile small{font-size:.8rem;color:var(--rar)}
+.drop-track .selected{box-shadow:0 0 20px var(--rar);scale:1.055}
+.drop-win{position:relative;overflow:hidden}
+.drop-win .loot-tile{background:radial-gradient(closest-side,color-mix(in srgb,var(--rar) 36%,transparent),transparent),repeating-conic-gradient(#ffffff06 0 9deg,transparent 9deg 21deg);border:0;border-radius:50%;width:265px;margin:12px auto 24px;font-size:1.65rem;padding:12px 0}
+.drop-win small{font-size:1rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.drop-win button{margin:4px 5px 10px}
+.drop-win i{position:absolute;top:42%;left:50%;width:5px;height:10px;background:var(--rar);pointer-events:none}
+.drop-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;padding:0 16px}
+.drop-gallery h3{grid-column:1/-1;text-align:left;margin:16px 0 4px;color:white}
+#daily-reveal .drop-gallery button{padding:0;border:none;position:relative;font-size:.875rem}
+.drop-gallery .loot-tile{height:150px}
+.drop-gallery button:disabled{opacity:.85;cursor:default!important}
+.drop-gallery button[aria-pressed=true]{outline:3px solid #71ffdc}
+.drop-gallery button[aria-pressed=true]:after{content:'✓';position:absolute;top:2px;right:6px;color:#71ffdc}
+@media(max-width:800px){#daily-box{grid-template-columns:1fr 1fr;padding:14px;gap:12px 8px}.box-art{grid-row:1;grid-column:1;width:68px}.drop-info{grid-row:1;grid-column:1/-1;margin-left:78px}.drop-odds{grid-column:1/-1;justify-content:center;gap:4px 10px}#daily-box button{font-size:.875rem;padding:10px 4px}}
+@media(prefers-reduced-motion:no-preference){.box-art svg{animation:box-hover 2.4s ease-in-out infinite alternate}}
+@keyframes box-hover{to{translate:0 -5px;rotate:3deg}}
+
+/* Actions and collection */
+#next-mission:not([hidden]){display:inline-flex;align-items:center;gap:10px;min-height:40px;color:#89ffdc;font-weight:750;font-size:.92rem;text-decoration:none}
+#next-mission::after{content:'→';font-size:1.25em}
+#next-mission:hover{text-decoration:underline;text-underline-offset:4px}
+#daily-box .box-art .ren-treasure{width:68px;height:68px;margin:auto}
+#daily-reveal .loot-controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:14px auto 4px}
+#daily-reveal .loot-controls button{padding:8px 12px;min-height:40px;font-size:.86rem;border-radius:22px}
+#daily-reveal .loot-controls button[aria-pressed=true]{background:#94f5da;border-color:#bcfff2;color:#072337}
+#daily-reveal .loot-controls button:disabled{opacity:.48;cursor:default}
+body:not([data-tier="1"],[data-tier="2"],[data-tier="3"],[data-prize="Jade"],[data-prize="Tidal"],[data-prize="Solar"],[data-prize="Nebula"]) .quest-sky{filter:none}
+.ren-stage.resting *, .ren-stage.resting *::before,.ren-stage.resting *::after,body:has(dialog[open]) .quest-sky::before,body:has(dialog[open]) .quest-sky::after,body:has(dialog[open]) .ren-stage *{animation-play-state:paused!important}
+
+:is(button,a,input,select,textarea,[role=button]):focus-visible{outline:3px solid #2098e3;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+button,a,[role=button]{touch-action:manipulation}
+
+/* Collection log */
+#daily-reveal:has(.ledger){width:min(840px,96vw);max-height:94dvh;padding:5px;background:linear-gradient(145deg,#cfaa68,#6f5030 34%,#4a321f 62%,#b49557);border:2px solid #241913;border-radius:15px;box-shadow:0 20px 80px #0009,inset 0 0 0 1px #ffe09c88}
+#daily-reveal:has(.ledger) .drop-close{color:#efd49c;right:12px;top:10px}
+.ledger{border:2px solid #231b15;box-shadow:inset 0 0 0 1px #977442;border-radius:9px;background:linear-gradient(110deg,#40352a,#28221d);color:#eadbc1;text-align:left;padding:18px}
+.ledger header{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:0 44px 16px 2px;font-size:.88rem}
+#daily-reveal .ledger h2{color:#ffdc91;font:700 1.85rem Georgia,serif;text-shadow:0 2px #120c08;margin:0 auto 0 0}
+.ledger header strong{color:#aceda0}
+.ledger progress{width:112px;height:9px;accent-color:#93d386}
+.ledger .chapters,.ledger .log-filters{display:flex;gap:5px}
+#daily-reveal .ledger button{box-sizing:border-box;background:linear-gradient(#584a39,#433627);border-radius:6px;color:#f4e5ca;border:1px solid #1c140e;box-shadow:inset 0 0 0 1px #ffe1a436,0 2px 0 #17110c;padding:8px;font-size:.9rem;min-width:0}
+#daily-reveal .ledger button[aria-pressed=true]{color:#ffe4a1;background:#332619;box-shadow:inset 0 0 0 1px #d0a754}
+#daily-reveal .chapters button{flex:1}
+.chapters small{margin-left:9px;color:#e4be80;font-size:.83rem}
+.log-body{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;margin-top:14px}
+.log-page,.ledger aside{background:#241f19;border-radius:7px;padding:14px;border:1px solid #725838;box-shadow:inset 0 3px 9px #0006}
+#daily-reveal .log-filters button{min-height:34px;font-size:.82rem;padding:5px 14px}
+.log-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:14px}
+.log-grid:not(:has(button)){display:block;text-align:center;padding:40px 0}
+#daily-reveal .log-grid button{position:relative;aspect-ratio:1;min-height:0;padding:6%;background:radial-gradient(#41392e,#302921);box-shadow:inset 0 2px 5px #0007,0 1px #73593b}
+#daily-reveal .log-grid button.found{background:radial-gradient(color-mix(in srgb,var(--rar) 33%,#221e17),#30261c);border-color:var(--rar)}
+.log-grid .ren-treasure{width:100%;transition:opacity .16s,scale .16s}
+.log-grid .unfound .ren-treasure{filter:saturate(.32);opacity:.56}
+.log-grid button:is(:hover,:focus-visible,[aria-pressed=true]) .ren-treasure{filter:none;opacity:1;scale:1.06}
+#daily-reveal .log-grid button[aria-pressed=true]{outline:2px solid #ffda70;outline-offset:1px}
+.log-grid :is(.worn,.wanted):after{content:'✓';position:absolute;top:0;right:0;font-size:.86rem;color:#98ffae;background:#191710;padding:0 4px;border-radius:4px}
+.log-grid button.wanted:after{content:'★';color:#ffdb70}
+.ledger aside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;background:radial-gradient(circle at 50% 32%,#4d402f,#211b15 72%)}
+.specimen{width:80%;max-width:182px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--rar) 24%,transparent),transparent 72%)}
+.specimen .ren-treasure{width:100%;filter:drop-shadow(0 7px 4px #10090077)}
+.log-info small{font-weight:700;color:var(--rar)}
+.log-info h3{font:700 1.5rem Georgia,serif;color:#ffe0a1;margin:7px 0}
+.log-info span{font-size:.85rem;color:#dfccab}
+#daily-reveal .ledger aside button{background:linear-gradient(#f9d78d,#cf9747);color:#362410;min-width:70%}
+@media(max-width:680px){
+ .ledger{padding:10px}
+ .ledger header{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;padding-bottom:10px;font-size:.75rem}
+ #daily-reveal .ledger h2{grid-column:1/-1;font-size:1.4rem}
+ .ledger progress{width:100%}
+ #daily-reveal .chapters button{font-size:.75rem;padding:6px 1px}
+ .chapters small{display:block;margin:3px 0 0;font-size:.72rem}
+ .log-body{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+ .log-page,.ledger aside{padding:8px}
+ .log-grid{gap:5px;margin:9px auto 0;max-width:360px}
+ .ledger aside{display:grid;grid-template-columns:30% 1fr;gap:6px;text-align:left;position:sticky;bottom:0}
+ .specimen{grid-row:span 2;width:100%}
+ .log-info h3{font-size:1.15rem;margin:2px 0}
+ .log-info span{font-size:.75rem}
+ #daily-reveal .ledger aside button{min-height:38px}
+}

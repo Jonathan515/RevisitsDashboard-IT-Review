@@ -25,16 +25,16 @@ motion.addEventListener('change',reset);
 
 const message = document.getElementById('welcome-ren-message');
 const greetings = [
-  'Good to see you! Pick a department to get started.',
-  'Need a quick comparison? I can help in Manager View.',
-  'Want to level up? Check your tasks in Operations Seasons.',
-  'I’m here if you need me. Have a great shift!',
+  'Ready for your huddle? I can help draft it.',
+  'Compare all three teams in Manager View.',
+  'Your daily chest is in Ren’s Quest Hub.',
+  'Have a great shift. I’m here if you need me!',
 ];
 let greetingIndex = 0;
 let greetingTimer;
 function scheduleGreeting() {
   clearTimeout(greetingTimer);
-  if(document.hidden || greetingIndex >= greetings.length) return;
+  if(document.hidden || motion.matches || greetingIndex >= greetings.length) return;
   greetingTimer = setTimeout(() => {
     message.textContent = greetings[greetingIndex++];
     scheduleGreeting();

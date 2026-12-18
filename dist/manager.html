@@ -13,8 +13,8 @@
 <body data-ren-scope="manager">
  <header class="site-header">
   <div class="shell header-inner">
-   <nav aria-label="Reporting navigation"><a href="/">Departments</a><a href="/department-huddle">All-department huddle</a></nav>
-   <img src="/company-logo.png" class="manager-logo" alt="Renewal by Andersen" width="1182" height="455">
+   <nav aria-label="Reporting navigation"><a href="/">Operations Board</a><a href="/department-huddle">Command Center</a></nav>
+   <a href="/" aria-label="Operations Board"><img src="/company-logo.png" class="manager-logo" alt="Renewal by Andersen" width="1182" height="455"></a>
   </div>
  </header>
  <main class="shell">
@@ -24,7 +24,7 @@
    <p id="manager-period">Last completed calendar month</p>
    </div>
    <div class="manager-heading-actions">
-    <button id="manager-ask-ren" type="button">Ask Ren about this report</button>
+    <button id="manager-ask-ren" type="button">Ask Ren</button>
     <button id="manager-export-deck" type="button" hidden>Export PowerPoint</button>
     <span id="manager-export-status" role="status"></span>
    </div>
@@ -33,7 +33,7 @@
   <button id="manager-retry" type="button" hidden>Try again</button>
   <section class="manager-overview" id="manager-overview" aria-labelledby="manager-overview-title" hidden>
    <div class="manager-overview-header">
-    <div><h2 id="manager-overview-title">Monthly performance</h2><p>Compare the same metric across departments.</p></div>
+    <div><h2 id="manager-overview-title">Monthly performance</h2></div>
     <label for="manager-metric">Metric <select id="manager-metric"></select></label>
    </div>
    <p class="manager-highlight" id="manager-highlight" role="status"></p>

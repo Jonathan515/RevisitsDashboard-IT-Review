@@ -11,9 +11,8 @@ const money = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'
 const percent = new Intl.NumberFormat('en-US', {style: 'percent', maximumFractionDigits: 1});
 const format = (field, value) => value == null ? '—' :
   (field === 'revenue' ? money : field === 'cancelRate' ? percent : count).format(value);
-const dateLabel = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', {
-  timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric',
-});
+const reportDateFormat=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+const dateLabel=date=>reportDateFormat.format(new Date(date+'T00:00:00Z'));
 
 let sharedRows = null;
 async function loadSharedReporting() {
@@ -30,7 +29,7 @@ async function loadSharedReporting() {
 
 function readRows() {
   try {
-    const data = JSON.parse(localStorage.getItem(departmentKey('cxlsave.v1')));
+    const data = sharedRows ? null : JSON.parse(localStorage.getItem(departmentKey('cxlsave.v1')));
     return (sharedRows ?? data?.rows ?? []).filter(row => !row.sample && row.rep !== '(team total)' &&
       /^\d{4}-\d{2}-\d{2}$/.test(row.date) && row.rep);
   } catch {
@@ -199,9 +198,10 @@ function startGreeting() {
   if (!greeting) return;
   stopGreeting();
   if (questionField.value.trim() || submit.disabled) return;
-  greeting.textContent = 'Hi!';
+  greeting.textContent = history.length||lastBrief?'Welcome back!':'Hi!';
   greeting.hidden = false;
   const tip = greetings[nextGreeting++ % greetings.length];
+  if(gazeMotion.matches){greetingTimers=[setTimeout(stopGreeting,greetingInterval)];return}
   function show(text) {
     if (!chat.open || greeting.hidden) return;
     greeting.textContent = text;
@@ -214,7 +214,7 @@ function startGreeting() {
     }
   }
   greetingTimers = [
-    setTimeout(() => show('How are you?'),greetingInterval),
+    setTimeout(() => show(managerChat?'Comparing teams?':'How’s your shift?'),greetingInterval),
     setTimeout(() => show(tip),2*greetingInterval),
     setTimeout(stopGreeting,3*greetingInterval),
   ];
@@ -222,11 +222,25 @@ function startGreeting() {
 
 function openChat() {
   chat.returnValue = '';
+  resetGaze();
   chat.showModal();
   startGreeting();
   messages.scrollTop = messages.scrollHeight;
 }
 launch.addEventListener('click', openChat);
+const quickReport=byId('ren-range');
+let lastBrief;
+quickReport?.addEventListener('click',()=>{
+  if(submit.disabled||!window.renRangeBrief)return;
+  stopGreeting();
+  const {label,text}=window.renRangeBrief();
+  if(lastBrief?.label===label&&lastBrief.text===text&&messages.lastElementChild===lastBrief.el){
+    messages.scrollTop=messages.scrollHeight;
+    return;
+  }
+  askStatus.textContent='';
+  lastBrief={label,text,el:addMessage('assistant',text,label)};
+});
 if(managerChat) document.addEventListener('manager-ren-question',event=>{
   if(!chat.open) openChat();
   if(submit.disabled) return;
@@ -240,16 +254,25 @@ chat.addEventListener('close', () => {
 });
 
 questionField.addEventListener('input',stopGreeting);
+let gazeFrame=0, mouseX, mouseY;
 window.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || gazeMotion.matches || chat.open) return;
+  if(event.pointerType!=='mouse'||chat.open||gazeMotion.matches)return;
+  mouseX=event.clientX;mouseY=event.clientY;
+  if(!gazeFrame)gazeFrame=requestAnimationFrame(updateGaze);
+},{passive:true});
+function updateGaze(){
+  gazeFrame=0;
+  if(gazeMotion.matches||chat.open||document.hidden)return;
   const bounds = launch.getBoundingClientRect();
-  const x = event.clientX - (bounds.left + bounds.width / 2);
-  const y = event.clientY - (bounds.top + bounds.height / 2);
+  const x = mouseX - (bounds.left + bounds.width / 2);
+  const y = mouseY - (bounds.top + bounds.height / 2);
   const distance = Math.max(70, Math.hypot(x, y));
   launch.style.setProperty('--gaze-x', (5 * x / distance).toFixed(2) + 'px');
   launch.style.setProperty('--gaze-y', (4 * y / distance).toFixed(2) + 'px');
-}, {passive: true});
+}
+window.addEventListener('blur',resetGaze);
 function resetGaze() {
+  cancelAnimationFrame(gazeFrame);gazeFrame=0;
   launch.style.removeProperty('--gaze-x');
   launch.style.removeProperty('--gaze-y');
 }
@@ -394,6 +417,7 @@ byId('ask-form').addEventListener('submit', async event => {
   submit.disabled = true;
   askStatus.textContent = 'Ren is preparing a reply…';
   const message = addMessage('user', question);
+
   questionField.value = '';
   try {
     let days = [];
@@ -419,6 +443,7 @@ byId('ask-form').addEventListener('submit', async event => {
     askStatus.textContent = '';
   } catch (error) {
     message.remove();
+
     if (!questionField.value) questionField.value = question;
     askStatus.textContent = error.message || 'Ren could not complete your request.';
   } finally {

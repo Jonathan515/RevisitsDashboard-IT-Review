@@ -121,6 +121,17 @@ body:has(#cosmo-launch) main{padding-bottom:115px}
 .chat-composer{border-radius:16px;background:#f4f9f7}
 #cosmo-chat :is(button,a):focus-visible{outline:2px solid #008879;outline-offset:2px}
 @media(max-width:420px){.chat-preview-link{margin-right:0;font-size:.75rem}.chat-greeting{gap:6px}.chat-message{max-width:100%}}
+#cosmo-chat #ren-dashboard-actions{gap:6px;padding:9px 12px}
+#cosmo-chat #ren-dashboard-actions button{flex:1 1 auto;padding:6px 8px;min-height:40px}
+#cosmo-chat #ren-range{background:#105949;color:#fff;border-color:#105949}
+#cosmo-chat #ren-range:hover{background:#074537}
+#cosmo-chat .chat-message{line-height:1.52;overflow-wrap:anywhere}
+#cosmo-chat .chat-copy{min-height:32px;font-weight:650}
+#cosmo-chat :focus-visible{outline:2px solid #11836b;outline-offset:2px}
+#cosmo-chat .chat-welcome:has(~ .chat-message) #manager-smart-search{display:block}
+#cosmo-chat .chat-welcome:has(#manager-smart-search):has(~ .chat-message){display:block;padding-block:0}
+#cosmo-chat .chat-welcome:has(~ .chat-message)>:is(p,.chat-starters){display:none}
+@media(max-width:430px){#cosmo-chat #ren-dashboard-actions button{font-size:.8rem;padding:5px}}
 /* cosmo-chat-style-end */
 </style>
 <script src="/department-context.js" defer></script>
@@ -156,8 +167,9 @@ body:has(#cosmo-launch) main{padding-bottom:115px}
     <button type="button" id="chat-close" aria-label="Close Ren chat">×</button>
   </header>
   <div id="ren-dashboard-actions" class="chat-dashboard-actions" role="group" aria-label="Dashboard shortcuts" hidden>
-    <button type="button" id="ren-show-issued">Show Appointments Issued</button>
-    <button type="button" id="ren-open-huddle">Open this week’s Huddle</button>
+    <button type="button" id="ren-range" title="Instant summary of the dashboard dates">Quick summary</button>
+    <button type="button" id="ren-show-issued">Appts issued</button>
+    <button type="button" id="ren-open-huddle">Huddle</button>
   </div>
   <div id="chat-messages" role="log" aria-label="Conversation" tabindex="0">
     <div class="chat-welcome">

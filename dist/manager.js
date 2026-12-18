@@ -1,4 +1,4 @@
-import {compareMetric} from './monthly-change.js';
+import {monthlyChange} from './monthly-change.js';
 
 const workspaces = [
   {id:'cancel',name:'Cancel Save',path:'/cancel-save'},
@@ -34,7 +34,7 @@ function departmentMonths(workspace,results,periods) {
 
 function renderOverview(departments,periods,metric) {
   const entries = departments.map(department => ({
-    department,trend:compareMetric(department.current?.[metric.key],department.previous?.[metric.key]),
+    department,trend:monthlyChange(department.current,department.previous,metric.key),
   }));
   const scale = Math.max(...entries.map(({trend}) => Math.abs(trend.delta ?? 0)));
   const comparable = entries.filter(({trend}) => Number.isFinite(trend.delta)).sort((a,b) => b.trend.delta-a.trend.delta);
@@ -51,6 +51,7 @@ function renderOverview(departments,periods,metric) {
     card.dataset.department = department.id;
     const link = el('a',department.name,'manager-snapshot-link');
     link.href = '#manager-'+department.id;
+    link.addEventListener('click',()=>{document.getElementById('manager-'+department.id).querySelector('details').open=true});
     const stats = el('div',null,'manager-snapshot-stats');
     const value = el('div');
     value.append(el('span',month,'manager-month'),el('strong',cellValue(metric.format,department.current?.[metric.key])));
@@ -66,8 +67,8 @@ function renderOverview(departments,periods,metric) {
       bar.append(fill);
     }
     card.append(link,stats,bar,el('p',baseline+' · '+cellValue(metric.format,department.previous?.[metric.key]),'manager-snapshot-prior'));
-    if(metric.key==='issued' && Number.isFinite(department.current?.issued) && Number.isFinite(department.previous?.issued)) {
-      const button = el('button','Why did this change?','manager-explain');
+    if(trend.direction!=='missing'&&metric.key==='issued' && Number.isFinite(department.current?.issued) && Number.isFinite(department.previous?.issued)) {
+      const button = el('button','Ask Ren why','manager-explain');
       button.type='button';
       button.setAttribute('aria-label','Why did Appointments Issued change for '+department.name+'?');
       button.onclick=()=>document.dispatchEvent(new CustomEvent('manager-ren-question',{
@@ -82,7 +83,7 @@ function renderOverview(departments,periods,metric) {
 
 function departmentCard(workspace,periods) {
   const {current,previous} = workspace;
-  const comparisons=metrics.map(metric=>compareMetric(current?.[metric.key],previous?.[metric.key]));
+  const comparisons=metrics.map(metric=>monthlyChange(current,previous,metric.key));
   const counts={up:0,down:0,flat:0};
   for(const item of comparisons) if(item.direction!=='missing') counts[item.direction]++;
   const comparisonCount=counts.up+counts.down+counts.flat;
@@ -126,7 +127,12 @@ function departmentCard(workspace,periods) {
     comparison.dataset.direction=comparisons[i].direction;
   });
   scroll.append(table);
-  card.append(scroll);
+  const detail=el('details');
+  const summary=el('summary','Monthly metrics');
+  summary.setAttribute('aria-label',workspace.name+' monthly metrics');
+  detail.append(summary,intro.querySelector('.manager-coverage'),scroll);
+  detail.open=location.hash==='#'+card.id;
+  card.append(detail);
   return card;
 }
 
@@ -139,9 +145,25 @@ async function load() {
     const data=await response.json();
     if(!response.ok) throw new Error(data.error);
     const {periods,results}=data;
-    document.getElementById('manager-period').textContent=monthLabel(periods.current.from)+' performance vs. '+monthLabel(periods.previous.from);
+    document.getElementById('manager-period').textContent=monthLabel(periods.current.from)+' vs. '+monthLabel(periods.previous.from);
     const departments = workspaces.map(workspace=>departmentMonths(workspace,results,periods));
     document.getElementById('manager-departments').replaceChildren(...departments.map(workspace=>departmentCard(workspace,periods)));
+    const matrix=el('details',null,'team-matrix');
+    matrix.append(el('summary','Compare all metrics'));
+    const table=el('table'),head=table.insertRow();
+    head.append(el('th','Month over month'));
+    for(const d of departments)head.append(el('th',d.name));
+    for(const m of metrics){
+      const row=table.insertRow();row.append(el('th',m.name));
+      for(const d of departments){
+        const td=row.insertCell(),change=monthlyChange(d.current,d.previous,m.key);
+        td.textContent=change.label;
+        td.dataset.delta=change.direction;
+        td.title=cellValue(m.format,d.current?.[m.key])+' vs '+cellValue(m.format,d.previous?.[m.key]);
+      }
+    }
+    matrix.append(table);
+    document.getElementById('manager-overview').after(matrix);
     const updateOverview = () => renderOverview(departments,periods,metrics.find(metric=>metric.key===metricPicker.value));
     metricPicker.onchange = updateOverview;
     updateOverview();
@@ -172,6 +194,10 @@ async function load() {
     retry.hidden=false;
   }
 }
+window.addEventListener('hashchange',()=>{
+  const detail=document.getElementById(location.hash.slice(1))?.querySelector('.manager-card details');
+  if(detail) detail.open=true;
+});
 const elHighlight = document.getElementById('manager-highlight');
 const metricPicker = document.getElementById('manager-metric');
 for(const metric of metrics) {
@@ -182,3 +208,29 @@ for(const metric of metrics) {
 document.getElementById('manager-ask-ren').onclick=()=>document.getElementById('cosmo-launch').click();
 document.getElementById('manager-retry').onclick=load;
 load();
+
+// Follow this viewer's latest department outfit on the shared manager screen.
+if(document.body.dataset.renScope==='manager'){
+  import('./rewards.js').then(({dressRen,profile})=>{
+    const launch=document.getElementById('cosmo-launch');
+    let active,cache={},requestId=0;
+    async function sync(){
+      const id=++requestId;
+      const read=async dept=>{
+        const r=await fetch('/api/supervisor-quest'+(dept==='cancel'?'':'?department='+dept),{cache:'no-store'});
+        if(!r.ok)throw Error();
+        return r.json();
+      };
+      try{
+        cache.cancel??=await read('cancel');
+        const recent=localStorage.getItem('ren-recent:'+cache.cancel.profileKey);
+        active=['resale','revisits'].includes(recent)?recent:'cancel';
+        cache[active]??=await read(active);
+        if(id===requestId)dressRen(launch,profile(cache[active],active),active,cache[active]);
+      }catch{/* Keep the standard launcher if preferences are unavailable. */}
+    }
+    sync();
+    window.addEventListener('storage',e=>{if(/^ren-(style|recent|vault):/.test(e.key))sync()});
+    window.addEventListener('pageshow',e=>{if(e.persisted){cache={};sync()}});
+  });
+}

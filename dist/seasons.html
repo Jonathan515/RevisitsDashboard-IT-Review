@@ -3,19 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Operations Seasons · Renewal by Andersen</title>
+<title>Ren’s Quest Hub · Renewal by Andersen</title>
 <link rel="stylesheet" href="/seasons.css">
 <script type="module" src="/seasons.js"></script>
 <script type="module" src="/bonus-missions.js"></script>
 </head>
 <body data-look="quest">
+<div class="quest-sky" aria-hidden="true">
+ <svg viewBox="0 0 1440 900" preserveAspectRatio="none" focusable="false">
+  <defs>
+   <linearGradient id="polar" x1="0" y1="0" x2="1" y2=".3">
+    <stop stop-color="#37f2cb"/><stop offset=".48" stop-color="#409aff"/><stop offset="1" stop-color="#ae84ff"/>
+   </linearGradient>
+   <linearGradient id="fade" x2="0" y2="1">
+    <stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white" stop-opacity=".04"/><stop offset="1" stop-color="white" stop-opacity=".68"/>
+   </linearGradient>
+   <mask id="veil"><rect width="1440" height="900" fill="url(#fade)"/></mask>
+  </defs>
+  <g fill="url(#polar)" stroke="url(#polar)" stroke-width="1.4">
+   <g class="sky-wave">
+    <path mask="url(#veil)" d="M0 0H1440V170C1030 790 680 18 0 568Z"/>
+    <path fill="none" opacity=".35" d="M0 590C680 -60 1030 840 1440 170"/>
+   </g>
+   <g transform="translate(0 -170)"><g class="sky-wave sky-far">
+    <path mask="url(#veil)" d="M0 0H1440V690C1050 145 520 865 0 180Z"/>
+    <path fill="none" opacity=".36" d="M0 215C540 790 1050 120 1440 730"/>
+   </g></g>
+  </g>
+ </svg>
+</div>
 <header class="shell season-nav">
  <a href="/">Operations Board</a>
 </header>
 <main class="shell">
  <div class="season-heading">
-  <div><h1>Operations Seasons</h1><p>Choose a department to see your Daily Supervisor Tasks.</p></div>
-  <div class="season-switch" role="group" aria-label="Preview style">
+  <div><h1>Ren’s Quest Hub</h1></div>
+  <div class="season-switch" role="group" aria-label="Progress view">
    <button type="button" data-look-button="scorecard" aria-pressed="false">XP Dashboard</button>
    <button type="button" data-look-button="quest" aria-pressed="true">Quest Board</button>
   </div>
@@ -25,52 +48,65 @@
  </div>
  <p id="season-status" role="status"></p>
  <div id="season-content" hidden>
-  <section class="season-panel season-badges" aria-labelledby="season-badges-title">
-   <div class="mission-heading"><h2 id="season-badges-title">Level badges</h2><span id="season-badge-count"></span></div>
-   <ul id="season-badge-list" tabindex="0" aria-label="Earned and upcoming level badges"></ul>
-  </section>
+  <section id="daily-box" aria-label="Daily chest"></section>
   <section class="season-hero" aria-labelledby="season-mode">
    <div class="ren-profile">
-    <h2 id="season-mode">Quest Board</h2>
-    <strong id="ren-rank">Ren</strong>
-    <p id="ren-unlock"></p>
-    <p id="season-date"></p>
+    <div class="identity"><div id="worn"></div><div><h2 id="season-mode">Quest Board</h2><strong id="ren-rank"></strong></div></div>
+    <div class="xp-line"><strong id="season-xp"></strong><span id="season-next"></span></div>
+    <progress id="season-meter" max="300" value="0" aria-label="XP toward next level"></progress>
+    <p id="season-gain" role="status" hidden></p>
+    <p id="season-days"></p>
+    <a id="next-mission" hidden></a>
+    <div class="ren-actions"><button id="customize" aria-controls="wardrobe" aria-expanded="false">Customize Ren</button><button id="ranking" aria-haspopup="dialog">Leaderboard</button></div><div id="league-summary" aria-live="polite"></div>
    </div>
-   <div class="ren-stage" aria-hidden="true">
-    <div class="ren-platform"></div>
+   <div class="ren-stage" role="button" tabindex="0" aria-label="Say hi to Ren" aria-live="polite">
+    <div class="ren-aura"></div><div class="ren-platform"></div>
     <div class="ren-character">
      <span class="ren-cape"></span>
      <span class="ren-arm ren-arm-left"></span><span class="ren-arm ren-arm-right"></span>
      <span class="ren-leg ren-leg-left"></span><span class="ren-leg ren-leg-right"></span>
      <span class="ren-body"><i></i></span>
+     <span class="ren-accessory"></span>
      <span class="ren-head"><i></i><i></i></span>
     </div>
     <span class="ren-gear ren-shield"></span>
     <span class="ren-gear ren-blade"></span>
     <span class="ren-gear ren-crown"></span>
    </div>
+   <div id="breakdown" hidden><h2>XP breakdown</h2><dl></dl></div>
+   <div id="wardrobe" hidden>
+    <h2>Ren’s Workshop</h2>
+    <aside class="fitting"><span id="mini-ren" aria-hidden="true"></span><span>Chat button preview<strong id="loadout"></strong></span><button id="undo-ren" hidden>Undo</button><button id="shuffle">Shuffle</button></aside>
+    <div id="workshop-tabs" role="group" aria-label="Customize Ren"></div>
+    <div><strong>Suit color</strong><div id="swatches"></div></div>
+    <div class="gear-picker"><strong>Gear</strong><div id="suit" role="group" aria-label="Gear"></div></div>
+    <div class="cosmetic-picker"><strong>Eyes</strong><div id="eyes" role="group" aria-label="Eyes"></div></div>
+    <div class="cosmetic-picker"><strong>Accessory</strong><div id="accessory" role="group" aria-label="Accessory"></div></div>
+    <div class="cosmetic-picker"><strong>Finish</strong><div id="finish" role="group" aria-label="Finish"></div></div><div class="cosmetic-picker"><strong>Aura</strong><div id="aura" role="group" aria-label="Aura"></div></div>
+    <button id="reset-style">Restore defaults</button>
+    <small id="saved" role="status">Preferences are saved in this browser for this department.</small>
+   </div>
   </section>
+  <section class="season-panel season-badges" aria-labelledby="season-badges-title">
+   <div class="mission-heading"><h2 id="season-badges-title">Level badges</h2><span id="season-badge-count"></span></div>
+   <div id="badge-pages" role="group" aria-label="Badge levels"></div><ul id="season-badge-list" tabindex="0" aria-label="Earned and upcoming level badges"></ul>
+   <div id="badge-tools"><span id="badge-tip" role="status"></span><button id="auto-pin">Wear newest</button></div>
+  </section>
+  <section id="quest-vault" class="season-panel" aria-label="Season rewards"></section>
   <div class="season-layout">
-   <section class="season-panel season-progress" aria-labelledby="season-level">
-    <h2 id="season-level"></h2>
-    <strong id="season-xp"></strong>
-    <progress id="season-meter" max="300" value="0" aria-label="XP toward next level"></progress>
-    <p id="season-next"></p>
-    <p id="season-days"></p>
-   </section>
    <section class="season-panel" aria-labelledby="season-tasks-title">
-    <div class="mission-heading"><h2 id="season-tasks-title">Today’s missions</h2><span id="season-mission-count"></span></div>
-    <ol id="season-tasks"></ol>
+    <div class="mission-heading"><h2 id="season-tasks-title">Daily Supervisor Tasks</h2><span id="season-mission-count"></span></div>
+    <p id="season-date"></p><ol id="season-tasks"></ol>
     <p id="season-bonus"></p>
     <a id="season-dashboard" href="/cancel-save">Open department dashboard</a>
    </section>
-  </div>
-
- </div>
  <section class="season-panel bonus-missions" aria-labelledby="bonus-heading">
-  <h2 id="bonus-heading">Bonus mission</h2>
-  <p>Complete one mission per department each reporting month. Approved answers earn <strong>100 XP</strong>.</p>
-  <label for="bonus-department">Which department do you want to investigate?</label>
+  <div class="bonus-banner">
+   <div><h2 id="bonus-heading">Bonus Mission</h2><p>One mission per department each reporting month</p></div>
+   <span class="mission-reward" aria-label="100 XP upon approval">+100 XP<small>On approval</small></span>
+  </div>
+  <div class="mission-brief">
+  <label for="bonus-department">Department to investigate</label>
   <select id="bonus-department" required>
    <option value="">Select a department</option>
    <option value="cancel">Cancel Save</option>
@@ -78,6 +114,7 @@
    <option value="revisits">Revisits</option>
   </select>
   <button type="button" id="bonus-generate" disabled>Generate mission</button>
+  </div>
   <p id="bonus-status" role="status"></p>
   <div id="bonus-task" hidden><h3 id="bonus-title"></h3><p id="bonus-evidence"></p><p id="bonus-prompt"></p></div>
   <form id="bonus-upload" hidden>
@@ -88,6 +125,13 @@
   </form>
   <details id="bonus-review" hidden><summary>Review submissions</summary><div id="bonus-review-items"></div></details>
  </section>
+ </div></div>
 </main>
+<dialog id="league" aria-labelledby="league-title">
+ <div class="league-top"><div><small id="league-dept"></small><h2 id="league-title">Quest leaderboard</h2></div><form method="dialog"><button aria-label="Close leaderboard">×</button></form></div>
+ <div id="periods"><button value="week" aria-pressed="true">Last 7 days</button><button value="all" aria-pressed="false">All time</button></div>
+ <p id="league-info"></p><ol id="standings" aria-live="polite"></ol>
+ <div class="league-top"><small id="league-count"></small><button id="league-refresh">Refresh</button></div>
+</dialog>
 </body>
 </html>

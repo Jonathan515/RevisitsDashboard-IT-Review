@@ -1,4 +1,4 @@
-import {compareMetric} from './monthly-change.js';
+import {monthlyChange} from './monthly-change.js';
 
 let library;
 function loadPowerPoint() {
@@ -48,16 +48,16 @@ export function createDeck(PowerPoint,{current,previous,departments,metrics}) {
   addTable(overview,['Department','Issued · '+current,'Issued · '+previous,'Change','Reporting days'],
     departments.map(department=>[
       department.name,value(issued,department.current),value(issued,department.previous),
-      compareMetric(department.current?.issued,department.previous?.issued).label,coverage(department),
+      monthlyChange(department.current,department.previous,'issued').label,coverage(department),
     ]),[2.45,2.6,2.6,2.15,2.4],.55);
-  overview.addText('Reporting days are shown for the latest month and prior month, in that order.',
+  overview.addText('Days show current vs prior month. Coverage is the share of current calendar days with reports.',
     {x:.55,y:5.15,w:12.1,h:.35,color:muted,fontSize:13,margin:0});
   for(const department of departments) {
     const slide=deck.addSlide();
     frame(slide,department.name,period+'  ·  '+coverage(department)+' reporting days');
     addTable(slide,['Metric',current,previous,'Change'],metrics.map(metric=>[
       metric.name,value(metric,department.current),value(metric,department.previous),
-      compareMetric(department.current?.[metric.key],department.previous?.[metric.key]).label,
+      monthlyChange(department.current,department.previous,metric.key).label,
     ]),[4.2,2.7,2.7,2.6],.55);
   }
   return deck;

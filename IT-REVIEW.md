@@ -11,7 +11,7 @@
 | Access | Sites controls access to the deployment. The Worker uses identity headers from the trusted hosting gateway. The configured data-owner account can publish shared reports and review bonus missions. |
 | GitHub | This repo is a private source snapshot for review. It has no production deploy workflow. Production continues to run on Sites. |
 
-The package represents the source for Sites version 83. The production source commit is `aaab2c2dac704d86a53bc871b4b5837b72483e39`. The hosting URLs were checked against the Sites project on December 9, 2026.
+Sites version **115** · December 18, 2026 · Source `784a275ed63f831bc2879e4e2245ada0b1741eec`. This snapshot covers the main dashboard only.
 
 ## Where information is stored
 
@@ -20,6 +20,9 @@ The package represents the source for Sites version 83. The production source co
 | Shared department reports | D1 tables `shared_reporting` and `department_reporting`. The app parses uploaded Excel or CSV files and publishes normalized rows. |
 | Territory reports | D1 tables `shared_territory` and `department_territory`. These hold imported snapshots. |
 | Supervisor tasks and XP | D1 stores quest checkmarks and mission approvals. XP and badge levels are calculated from that recorded activity. |
+| Chest rewards | D1 records the account ID, day and item. One daily claim per account across departments. The Worker also reads archived chest tables to preserve collectibles. |
+| Leaderboard | The Worker calculates department rankings from recorded activity and returns aliases, points, level and rank. Aliases are pseudonyms. D1 retains account identifiers. |
+| Ren customization | The browser stores preferences and collection targets. These can differ across devices even when the account owns the same items. |
 | Bonus mission answers | D1 holds submission metadata, the uploaded file encoded as Base64, review status and feedback. File downloads are restricted to the submitter or configured reviewer. |
 | Huddle working notes and UI state | Some working notes, report fallbacks and preferences are stored in the browser using local storage. This browser state is separate from shared D1 records. |
 | Ren requests | Direct reporting answers use D1. Claude-assisted requests send the question, relevant aggregate report data and recent chat turns to Anthropic. Smart Search downloads a model and runs matching in the browser. |
@@ -37,4 +40,27 @@ The package represents the source for Sites version 83. The production source co
 - [PowerPoint export integration](dist/manager-deck.js)
 - [Third-party huddle canvas notices](dist/huddle-canvas-notices.txt) and [RanjUI license](worker/ranjui/LICENSE)
 
-For a test deployment, use a separate Sites project and database. The included hosting manifest identifies production, and the migration history includes a one-time quest reset.
+- [Daily reward logic](worker/chest.mjs) and [regression tests](worker/chest.test.mjs)
+- [Command Center](dist/departments.js) and [bundled Mosaic code and license](dist/mosaic-core.js)
+
+## Database changes
+
+**Review only.** GitHub uploads do not execute SQL. For a clean staging test use a separate project and empty D1 database, then follow all 15 journal entries in order. Never replay this sequence on the live database.
+
+| Migration | Review focus |
+| --- | --- |
+| 0010 | Historical local login tables. Current sign-in uses ChatGPT. The Worker retires local login routes. Confirm retention of any legacy records with the hosting administrator. |
+| 0011 | Deletes specific December 15 Cancel Save task records by timestamp. |
+| 0012 | Adds daily chest claims keyed by user and day. |
+| 0013 | Archives quest and chest tables by renaming them and creates fresh active tables. |
+| 0014 | Archives and reopens the chest table. The Worker references both historical chest tables. |
+
+Earlier reset scripts, including 0007, also change progress tables. Review retention and backup requirements before any database work.
+
+## Acceptance checks
+
+1. Run the [build and chest tests](README.md#build) with Node.js. The tests use simulated identities.
+2. In isolated staging, verify ChatGPT sign-in, data-owner permissions, department selection and mission file access with separate test accounts.
+3. Compare team totals with known sample reports. Check how missing periods affect the Command Center and copied summaries.
+4. Confirm that switching departments cannot grant a second chest on the same day. Check the collection after signing back in.
+5. Review Anthropic data sharing, local browser data on shared computers and retention of archived records before approval.
